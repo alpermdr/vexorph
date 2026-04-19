@@ -331,6 +331,37 @@ async def login(request: LoginRequest):
         logger.error(f"Error in login: {e}")
         raise HTTPException(status_code=500, detail="Internal server error")
 
+@app.post("/api/purchase")
+async def purchase_key():
+    import uuid
+    import sqlite3
+    import bcrypt
+    
+    # Generate a random 16-character hex key
+    new_key = "vx-" + str(uuid.uuid4()).replace("-", "")[:12]
+    
+    try:
+        conn = sqlite3.connect("users.sqlite3")
+        cursor = conn.cursor()
+        
+        # Hash the key as the password
+        pw_hash = bcrypt.hashpw(new_key.encode('utf-8'), bcrypt.gensalt()).decode("utf-8")
+        
+        # Insert as both username and password_hash
+        cursor.execute("INSERT INTO users (username, password_hash) VALUES (?, ?)", (new_key, pw_hash))
+        conn.commit()
+        conn.close()
+        
+        # Initialize tokens for the new user
+        from token_manager import set_limit
+        set_limit(new_key, 5000000) # Give 5M tokens to start
+        
+        return {"success": True, "key": new_key}
+    except Exception as e:
+        logger.error(f"Error generating purchase key: {e}")
+        raise HTTPException(status_code=500, detail="Failed to generate key")
+
+
 
 @app.get("/api/settings")
 async def get_settings():

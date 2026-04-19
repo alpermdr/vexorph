@@ -99,35 +99,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className="material-symbols-outlined">tune</span>
-            <h2>Global Node Preferences</h2>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.preferenceRow}>
-              <div className={styles.prefInfo}>
-                <strong>Semantic Caching</strong>
-                <p>Cache exact and semantically similar queries to reduce latency and cost.</p>
-              </div>
-              <label className={styles.switch}>
-                <input type="checkbox" defaultChecked />
-                <span className={styles.slider}></span>
-              </label>
-            </div>
-            
-            <div className={styles.preferenceRow}>
-              <div className={styles.prefInfo}>
-                <strong>Strict Cost Ceilings</strong>
-                <p>Automatically block requests that exceed your maximum projected cost limits.</p>
-              </div>
-              <label className={styles.switch}>
-                <input type="checkbox" />
-                <span className={styles.slider}></span>
-              </label>
-            </div>
-          </div>
-        </div>
+
 
       </div>
     </div>

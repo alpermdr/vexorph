@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import api from '../api/client';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
+import logoIcon from '../assets/logo_icon.png';
+import logoIconBlack from '../assets/logo_icon_black.png';
 import styles from './LoginPage.module.css';
 
 export default function LoginPage() {
@@ -11,6 +14,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
+  const { theme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -48,7 +52,7 @@ export default function LoginPage() {
     <div className={styles.root}>
       <div className={styles.container}>
         <div className={styles.logoWrap}>
-          <span className="material-symbols-outlined" style={{ fontSize: 48, fontVariationSettings: "'FILL' 1" }}>token</span>
+          <img src={theme === 'dark' ? logoIconBlack : logoIcon} alt="VEXORPH Logo" style={{ width: 48, height: 48 }} />
         </div>
         
         <h1 className={styles.title}>VEXORPH</h1>

@@ -1,6 +1,9 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
+import logoIcon from '../../assets/logo_icon.png';
+import logoIconBlack from '../../assets/logo_icon_black.png';
 import styles from './Sidebar.module.css';
 
 const NAV = [
@@ -14,6 +17,7 @@ const NAV = [
 
 export default function Sidebar() {
   const { userKey, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -25,9 +29,7 @@ export default function Sidebar() {
     <aside className={styles.sidebar}>
       {/* Logo */}
       <div className={styles.logo}>
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1", color: 'var(--color-primary)' }}>
-          token
-        </span>
+        <img src={theme === 'dark' ? logoIconBlack : logoIcon} alt="VEXORPH Logo" style={{ height: 24 }} />
         <span className={styles.logoText}>VEXORPH</span>
       </div>
 
@@ -55,10 +57,16 @@ export default function Sidebar() {
           </span>
           <span className={styles.userKey}>{userKey}</span>
         </div>
-        <button className={styles.logout} onClick={handleLogout}>
-          <span className="material-symbols-outlined">logout</span>
-          <span>Logout</span>
-        </button>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button className={styles.logout} onClick={toggleTheme} style={{ flex: 1 }}>
+            <span className="material-symbols-outlined">{theme === 'light' ? 'dark_mode' : 'light_mode'}</span>
+            <span>Theme</span>
+          </button>
+          <button className={styles.logout} onClick={handleLogout} style={{ flex: 1 }}>
+            <span className="material-symbols-outlined">logout</span>
+            <span>Logout</span>
+          </button>
+        </div>
       </div>
     </aside>
   );
