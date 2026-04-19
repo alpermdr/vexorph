@@ -35,6 +35,9 @@ DEFAULT_MODELS: List[ModelInfo] = [
               cost_per_1m_input=0.075, cost_per_1m_output=0.30,  priority=1),
 
     # ── Anthropic (Direct) ────────────────────────────────────────────────
+    ModelInfo(id="anthropic/claude-4.6",          name="Claude 4.6",            provider="Anthropic", category="logic",
+              description="Anthropic's newest and most capable reasoning model.",
+              cost_per_1m_input=5.0,   cost_per_1m_output=20.0,  priority=3),
     ModelInfo(id="anthropic/claude-sonnet-4-5",   name="Claude Sonnet 4.5",     provider="Anthropic", category="logic",
               description="Anthropic's latest hybrid reasoning and coding model.",
               cost_per_1m_input=3.0,   cost_per_1m_output=15.0,  priority=4),
@@ -201,6 +204,7 @@ _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     ],
     # Articulator: needs quality output, can be slower
     "presentation": [
+        ("anthropic/claude-4.6",         False, True),
         ("anthropic/claude-sonnet-4-5",  False, True),
         ("anthropic/claude-3-7-sonnet-20250219", False, True),
         ("gemini/gemini-2.5-pro",        True,  False),
@@ -220,6 +224,7 @@ _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     ],
     # General agent steps
     "agent": [
+        ("anthropic/claude-4.6",         False, True),
         ("anthropic/claude-sonnet-4-5",  False, True),
         ("anthropic/claude-3-7-sonnet-20250219", False, True),
         ("gemini/gemini-2.5-flash",      True,  False),

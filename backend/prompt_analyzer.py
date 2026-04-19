@@ -173,7 +173,7 @@ class PromptAnalyzer:
             "gemini/gemini-1.5-flash", "openai/gpt-4o-mini", "anthropic/claude-3-5-haiku-20241022"
         ]
         BALANCED = ["gemini/gemini-2.5-pro", "gemini/gemini-1.5-pro", "deepseek/deepseek-reasoner"]
-        PREMIUM = ["anthropic/claude-3-5-sonnet-20241022", "openai/gpt-4o", "anthropic/claude-3-7-sonnet-20250219", "gemini/gemini-2.5-pro"]
+        PREMIUM = ["anthropic/claude-4.6", "anthropic/claude-3-5-sonnet-20241022", "openai/gpt-4o", "anthropic/claude-3-7-sonnet-20250219", "gemini/gemini-2.5-pro"]
         
         # Default to BUDGET (safe middle ground)
         recommended_tier = BUDGET

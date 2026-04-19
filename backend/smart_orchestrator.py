@@ -45,6 +45,7 @@ TIER_1_MODELS = [
 ]
 
 TIER_2_MODELS = [
+    "anthropic/claude-4.6",
     "anthropic/claude-3-5-sonnet-20241022",
     "openai/gpt-4o",
     "anthropic/claude-3-7-sonnet-20250219",
