@@ -1,0 +1,41 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(212,212,212,0.08);
+  border: 1px solid rgba(71,71,71,0.15);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Status colours + animations ── */
+.online .dot  { background: var(--color-success);  animation: pulse-dot 2s ease-in-out infinite; }
+.offline .dot { background: var(--color-outline); }
+.loading .dot { background: var(--color-warning);  animation: pulse-dot 1s ease-in-out infinite; }
+.cache .dot   { background: var(--color-cache-hit);animation: pulse-dot 2s ease-in-out infinite; }
+.error .dot   { background: var(--color-error);    animation: pulse-dot 0.8s ease-in-out infinite; }
+
+.online  .label { color: var(--color-success); }
+.cache   .label { color: var(--color-cache-hit); }
+.error   .label { color: var(--color-error); }
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.5); opacity: 0.6; }
+}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#474747",
+                    "primary-fixed-dim": "#454747",
+                    "on-secondary": "#1c1b1b",
+                    "surface-container": "#201f1f",
+                    "secondary-fixed-dim": "#adabaa",
+                    "tertiary-container": "#919191",
+                    "on-primary": "#1a1c1c",
+                    "primary-container": "#d4d4d4",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#e2e2e2",
+                    "on-error": "#690005",
+                    "surface-variant": "#353534",
+                    "secondary-container": "#474746",
+                    "primary-fixed": "#5d5f5f",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed-variant": "#e2e2e2",
+                    "on-tertiary-container": "#000000",
+                    "outline": "#919191",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed": "#ffffff",
+                    "on-tertiary": "#1b1b1b",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "primary": "#ffffff",
+                    "surface-bright": "#3a3939",
+                    "background": "#131313",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#5e5e5e",
+                    "surface": "#131313",
+                    "tertiary-fixed-dim": "#474747",
+                    "surface-dim": "#131313",
+                    "surface-tint": "#c6c6c7",
+                    "secondary-fixed": "#c8c6c5",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-primary": "#5d5f5f",
+                    "secondary": "#c8c6c5",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-container": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#3c3b3b",
+                    "on-surface-variant": "#c6c6c6",
+                    "on-tertiary-fixed": "#ffffff",
+                    "surface-container-highest": "#353534",
+                    "tertiary": "#e2e2e2",
+                    "on-primary-container": "#000000",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-low": "#1c1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "mono": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .glass { background: rgba(58, 57, 57, 0.6); backdrop-filter: blur(20px); }
+        .btn-gradient { background: linear-gradient(135deg, #FFFFFF 0%, #C8C6C5 100%); }
+        .text-glow { text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .mesh-bg {
+            background-image: radial-gradient(at 0% 0%, hsla(0,0%,15%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(0,0%,10%,1) 0, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(0,0%,15%,1) 0, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 w-full bg-[#0a0a0a] dark:bg-[#0a0a0a]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">token</span>
+<span class="text-2xl font-bold tracking-tighter text-white uppercase font-['Space_Grotesk']">VEXORPH</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-['Space_Grotesk'] tracking-[-0.04em] font-bold uppercase text-white font-bold border-b border-white py-1" href="#">Home</a>
+<a class="font-['Space_Grotesk'] tracking-[-0.04em] font-bold uppercase text-[#c8c6c5] hover:bg-[#2a2a2a] transition-colors duration-300 px-2 py-1" href="#">Technology</a>
+<a class="font-['Space_Grotesk'] tracking-[-0.04em] font-bold uppercase text-[#c8c6c5] hover:bg-[#2a2a2a] transition-colors duration-300 px-2 py-1" href="#">Pricing</a>
+<a class="font-['Space_Grotesk'] tracking-[-0.04em] font-bold uppercase text-[#c8c6c5] hover:bg-[#2a2a2a] transition-colors duration-300 px-2 py-1" href="#">Docs</a>
+</nav>
+<div>
+<button class="bg-white text-black px-6 py-2 text-xs font-bold uppercase tracking-widest hover:scale-95 duration-200">LOGIN</button>
+</div>
+</header>
+<main class="pt-16 mesh-bg">
+<!-- Hero Section -->
+<section class="relative min-h-[795px] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+<!-- Simulated Code Background (Visual Decoration) -->
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none select-none overflow-hidden flex items-center justify-center">
+<pre class="font-mono text-[10px] text-primary whitespace-pre-wrap leading-relaxed tracking-tighter">{
+  "orchestrator": "VEXORPH_v2.0",
+  "routing_strategy": "cost_efficiency",
+  "active_providers": ["GPT-4", "Claude-3", "Llama-3"],
+  "optimization": 0.62,
+  "status": "scaling_infrastructure",
+  "layers": [
+    {"type": "semantic_router", "nodes": 128},
+    {"type": "latency_balancer", "latency_ms": 42},
+    {"type": "budget_guard", "enforce": true}
+  ]
+}
+                </pre>
+</div>
+<div class="z-10 max-w-5xl mx-auto space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/10 border border-outline-variant/15 rounded-full mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-mono uppercase tracking-widest text-primary">v2.0 Monolith Engine Live</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-headline font-bold text-white tracking-[-0.04em] leading-[0.95]">
+                    Yapay Zeka Maliyetlerinizi <span class="text-secondary opacity-80">Yönetin</span>
+</h1>
+<p class="max-w-2xl mx-auto text-lg md:text-xl text-on-surface-variant font-light leading-relaxed">
+                    Akıllı LLM Orkestrasyon ile <span class="text-white font-medium">%60 Tasarruf</span> Sağlayın. 
+                    Performanstan ödün vermeden en iyi modeli en düşük maliyetle seçin.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4 pt-4">
+<button class="btn-gradient text-on-primary px-8 py-4 rounded-md font-bold uppercase tracking-wider text-sm w-full md:w-auto hover:opacity-90 transition-all transform hover:-translate-y-1">
+                        Ücretsiz Deneyin
+                    </button>
+<button class="bg-surface-container-highest text-primary px-8 py-4 rounded-md font-bold uppercase tracking-wider text-sm border border-outline-variant/15 w-full md:w-auto hover:bg-surface-bright transition-all">
+                        Planları Gör
+                    </button>
+</div>
+</div>
+<div class="absolute bottom-12 left-0 right-0 flex justify-center">
+<span class="material-symbols-outlined text-outline-variant animate-bounce">expand_more</span>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 h-full">
+<!-- Card 1: Akıllı Yönlendirme -->
+<div class="md:col-span-8 bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 flex flex-col justify-between group hover:border-primary/20 transition-all">
+<div class="space-y-4">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 0;">route</span>
+<h3 class="text-2xl font-headline font-bold text-white uppercase tracking-tight">Akıllı Yönlendirme</h3>
+<p class="text-on-surface-variant max-w-md">Query analizine göre isteğinizi en verimli modele (GPT, Claude veya Llama) milisaniyeler içinde yönlendirir.</p>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/5">
+<div class="flex gap-2">
+<span class="bg-surface-container-highest px-3 py-1 text-[10px] font-mono text-primary border border-outline-variant/20">SEMANTIC_MATCH</span>
+<span class="bg-surface-container-highest px-3 py-1 text-[10px] font-mono text-primary border border-outline-variant/20">LOW_LATENCY</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Hızlı Yanıt -->
+<div class="md:col-span-4 bg-surface-container-high p-8 rounded-xl border border-outline-variant/10 flex flex-col justify-center text-center">
+<span class="material-symbols-outlined text-5xl text-primary mb-4">bolt</span>
+<h3 class="text-xl font-headline font-bold text-white uppercase">Hızlı Yanıt</h3>
+<p class="text-on-surface-variant text-sm mt-2 font-mono">AVG: 42ms overhead</p>
+</div>
+<!-- Card 3: Kesintisiz Erişim -->
+<div class="md:col-span-4 bg-[#0e0e0e] p-8 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-3xl text-secondary mb-4">cloud_done</span>
+<h3 class="text-lg font-headline font-bold text-white uppercase">Kesintisiz Erişim</h3>
+<p class="text-on-surface-variant text-sm mt-2">Provider kesintilerinde otomatik yedekleme (failover) mekanizması ile %99.99 uptime.</p>
+</div>
+<!-- Card 4: Otomatik Maliyet Denetleyicisi -->
+<div class="md:col-span-4 bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-3xl text-primary mb-4">account_balance_wallet</span>
+<h3 class="text-lg font-headline font-bold text-white uppercase">Maliyet Denetimi</h3>
+<p class="text-on-surface-variant text-sm mt-2">Günlük ve aylık bütçe limitleri koyun. Limit aşıldığında otomatik olarak ekonomik modellere geçin.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5">
+<span class="material-symbols-outlined text-[120px]">analytics</span>
+</div>
+</div>
+<!-- Card 5: Multi-Provider -->
+<div class="md:col-span-4 bg-surface-container-highest p-8 rounded-xl border border-outline-variant/10 flex flex-col items-center justify-center">
+<div class="flex -space-x-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-[#1c1b1b] border-2 border-outline-variant flex items-center justify-center text-[10px] font-bold">OA</div>
+<div class="w-12 h-12 rounded-full bg-[#2a2a2a] border-2 border-outline-variant flex items-center justify-center text-[10px] font-bold">AN</div>
+<div class="w-12 h-12 rounded-full bg-[#353534] border-2 border-outline-variant flex items-center justify-center text-[10px] font-bold">MT</div>
+</div>
+<h3 class="text-lg font-headline font-bold text-white uppercase">Multi-Provider</h3>
+<p class="text-on-surface-variant text-sm text-center mt-2">Tek API anahtarı ile 20'den fazla modele erişim.</p>
+</div>
+<!-- Card 6: İstatistikler -->
+<div class="md:col-span-12 bg-[#1c1b1b] p-8 rounded-xl border border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="space-y-2 text-center md:text-left">
+<h3 class="text-2xl font-headline font-bold text-white uppercase">Gerçek Zamanlı İstatistikler</h3>
+<p class="text-on-surface-variant">Tüm LLM kullanımınızı tek bir kontrol panelinden izleyin ve optimize edin.</p>
+</div>
+<div class="flex gap-12">
+<div class="text-center">
+<div class="text-3xl font-mono font-bold text-white">4.2M</div>
+<div class="text-[10px] uppercase tracking-widest text-secondary">Tokens/Sec</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-mono font-bold text-white">-60%</div>
+<div class="text-[10px] uppercase tracking-widest text-secondary">Cost Saved</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Summary -->
+<section class="py-24 bg-[#0a0a0a]">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-4xl font-headline font-bold text-white uppercase tracking-tight">Esnek Ölçeklendirme</h2>
+<p class="text-on-surface-variant">Vexorph her ölçekteki işletme için tasarlanmıştır.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Starter -->
+<div class="p-10 bg-[#131313] border border-outline-variant/10 rounded-xl space-y-8 flex flex-col">
+<div>
+<h4 class="text-xs font-mono uppercase tracking-[0.2em] text-secondary">Starter</h4>
+<div class="mt-4 flex items-baseline gap-1">
+<span class="text-4xl font-headline font-bold text-white">Ücretsiz</span>
+</div>
+</div>
+<ul class="space-y-4 text-sm text-on-surface-variant flex-grow">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                500 istek/ay
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Standart Yönlendirme
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Tek Kullanıcı
+                            </li>
+</ul>
+<button class="w-full py-4 border border-outline-variant/30 text-white font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-colors">Başlayın</button>
+</div>
+<!-- Professional -->
+<div class="p-10 bg-surface-container-high border-2 border-primary/20 rounded-xl space-y-8 flex flex-col relative transform md:-translate-y-4 shadow-2xl shadow-primary/5">
+<div class="absolute top-0 right-10 -translate-y-1/2 bg-white text-black text-[10px] font-bold px-4 py-1 tracking-widest uppercase">EN POPÜLER</div>
+<div>
+<h4 class="text-xs font-mono uppercase tracking-[0.2em] text-primary">Professional</h4>
+<div class="mt-4 flex items-baseline gap-1">
+<span class="text-4xl font-headline font-bold text-white">$49</span>
+<span class="text-on-surface-variant">/ay</span>
+</div>
+</div>
+<ul class="space-y-4 text-sm text-on-surface-variant flex-grow">
+<li class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-lg">check</span>
+                                Sınırsız İstek
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Gelişmiş Maliyet Analizi
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Priority Support (7/24)
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Custom Metadata Routing
+                            </li>
+</ul>
+<button class="w-full py-4 btn-gradient text-on-primary font-bold uppercase tracking-widest text-xs">Satın Al</button>
+</div>
+<!-- Enterprise -->
+<div class="p-10 bg-[#131313] border border-outline-variant/10 rounded-xl space-y-8 flex flex-col">
+<div>
+<h4 class="text-xs font-mono uppercase tracking-[0.2em] text-secondary">Enterprise</h4>
+<div class="mt-4 flex items-baseline gap-1">
+<span class="text-4xl font-headline font-bold text-white">Custom</span>
+</div>
+</div>
+<ul class="space-y-4 text-sm text-on-surface-variant flex-grow">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Özel SLA Sözleşmesi
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                On-premise Dağıtım
+                            </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">check</span>
+                                Dedicated Account Manager
+                            </li>
+</ul>
+<button class="w-full py-4 border border-outline-variant/30 text-white font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-colors">İletişime Geçin</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 flex flex-col items-center justify-center text-center px-8 border-t border-outline-variant/10">
+<h2 class="text-5xl font-headline font-bold text-white uppercase tracking-tighter mb-8">Monoliti Yönetmeye Hazır Mısınız?</h2>
+<button class="btn-gradient text-on-primary px-12 py-6 rounded-md font-bold uppercase tracking-widest text-md hover:scale-105 transition-transform">HEMEN BAŞLAYIN</button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 border-t border-[#474747]/15 bg-[#0a0a0a] dark:bg-[#0a0a0a]">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-7xl mx-auto">
+<div class="space-y-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white">token</span>
+<span class="text-lg font-bold font-['Space_Grotesk'] text-white uppercase tracking-tighter">VEXORPH</span>
+</div>
+<p class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#c8c6c5]">© 2024 VEXORPH. ORCHESTRATING THE MONOLITH.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-8 md:justify-end">
+<div class="space-y-4">
+<h5 class="font-['Space_Grotesk'] font-bold text-white text-[10px] uppercase tracking-[0.3em]">Resource</h5>
+<ul class="space-y-2">
+<li><a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#c8c6c5] hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Documentation</a></li>
+<li><a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#c8c6c5] hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Changelog</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-['Space_Grotesk'] font-bold text-white text-[10px] uppercase tracking-[0.3em]">Legal</h5>
+<ul class="space-y-2">
+<li><a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#c8c6c5] hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Security</a></li>
+<li><a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest text-[#c8c6c5] hover:text-white transition-opacity opacity-80 hover:opacity-100" href="#">Status</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#474747",
+                    "primary-fixed-dim": "#454747",
+                    "on-secondary": "#1c1b1b",
+                    "surface-container": "#201f1f",
+                    "secondary-fixed-dim": "#adabaa",
+                    "tertiary-container": "#919191",
+                    "on-primary": "#1a1c1c",
+                    "primary-container": "#d4d4d4",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#e2e2e2",
+                    "on-error": "#690005",
+                    "surface-variant": "#353534",
+                    "secondary-container": "#474746",
+                    "primary-fixed": "#5d5f5f",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed-variant": "#e2e2e2",
+                    "on-tertiary-container": "#000000",
+                    "outline": "#919191",
+                    "inverse-on-surface": "#313030",
+                    "on-primary-fixed": "#ffffff",
+                    "on-tertiary": "#1b1b1b",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "primary": "#ffffff",
+                    "surface-bright": "#3a3939",
+                    "background": "#131313",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#5e5e5e",
+                    "surface": "#131313",
+                    "tertiary-fixed-dim": "#474747",
+                    "surface-dim": "#131313",
+                    "surface-tint": "#c6c6c7",
+                    "secondary-fixed": "#c8c6c5",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-primary": "#5d5f5f",
+                    "secondary": "#c8c6c5",
+                    "on-background": "#e5e2e1",
+                    "on-secondary-container": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#3c3b3b",
+                    "on-surface-variant": "#c6c6c6",
+                    "on-tertiary-fixed": "#ffffff",
+                    "surface-container-highest": "#353534",
+                    "tertiary": "#e2e2e2",
+                    "on-primary-container": "#000000",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-low": "#1c1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "mono": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(58, 57, 57, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #C8C6C5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0a0a0a] flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white" data-icon="token">token</span>
+<span class="text-2xl font-bold tracking-tighter text-white uppercase font-['Space_Grotesk']">VEXORPH</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-white font-bold border-b border-white font-['Space_Grotesk'] tracking-[-0.04em] uppercase" href="#">Pricing</a>
+<a class="text-[#c8c6c5] hover:bg-[#2a2a2a] transition-colors duration-300 px-3 py-1 font-['Space_Grotesk'] tracking-[-0.04em] uppercase" href="#">Documentation</a>
+<a class="text-[#c8c6c5] hover:bg-[#2a2a2a] transition-colors duration-300 px-3 py-1 font-['Space_Grotesk'] tracking-[-0.04em] uppercase" href="#">API</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 text-sm font-bold tracking-tighter hover:opacity-90 transition-opacity uppercase font-['Space_Grotesk']">
+            LOGIN
+        </button>
+</nav>
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-20 text-center">
+<h1 class="text-5xl md:text-7xl font-bold font-headline tracking-[-0.04em] text-white mb-6 uppercase">
+                SCALABLE <span class="text-gradient">INTELLIGENCE</span>
+</h1>
+<p class="text-secondary max-w-2xl mx-auto text-lg mb-12">
+                Choose the orchestration tier that matches your monolith's complexity. Transparent pricing for the next generation of AI infrastructure.
+            </p>
+<!-- Toggle: Monthly / Yearly -->
+<div class="flex items-center justify-center gap-4">
+<span class="text-sm font-label font-medium text-[#c8c6c5]">Monthly</span>
+<div class="w-14 h-7 bg-surface-container-high rounded-full p-1 flex items-center cursor-pointer group">
+<div class="w-5 h-5 bg-white rounded-full translate-x-7 transition-transform"></div>
+</div>
+<span class="text-sm font-label font-medium text-white">Yearly</span>
+<span class="bg-primary-container/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-mono animate-pulse">20% SAVINGS</span>
+</div>
+</section>
+<!-- Pricing Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32">
+<!-- Starter -->
+<div class="bg-surface-container-low p-8 flex flex-col border-none group hover:bg-surface-container transition-colors duration-300">
+<div class="mb-8">
+<span class="text-[10px] font-mono tracking-widest text-outline uppercase mb-2 block">Level 01</span>
+<h3 class="text-2xl font-headline font-bold text-white uppercase">Starter</h3>
+</div>
+<div class="mb-8 flex items-baseline gap-1">
+<span class="text-4xl font-mono font-bold text-white">$0</span>
+<span class="text-outline uppercase text-xs font-mono">/ mo</span>
+</div>
+<p class="text-secondary text-sm mb-10 leading-relaxed">
+                    Ideal for individual developers experimenting with the obsidian monolith.
+                </p>
+<div class="space-y-4 mb-12 flex-grow">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-white text-lg" data-icon="check_circle">check_circle</span>
+<span>1,000 requests / mo</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-white text-lg" data-icon="check_circle">check_circle</span>
+<span>Community support</span>
+</div>
+<div class="flex items-center gap-3 text-sm opacity-30 line-through">
+<span class="material-symbols-outlined text-lg" data-icon="cancel">cancel</span>
+<span>Advanced Analytics</span>
+</div>
+</div>
+<button class="w-full bg-surface-container-highest text-primary py-4 text-sm font-bold tracking-tighter uppercase hover:bg-white hover:text-black transition-all duration-300">
+                    Şimdi Başla
+                </button>
+</div>
+<!-- Professional (Featured) -->
+<div class="bg-white p-10 flex flex-col scale-105 shadow-2xl relative z-10">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-black text-white text-[10px] px-2 py-1 font-mono uppercase tracking-tighter">Recommended</span>
+</div>
+<div class="mb-8">
+<span class="text-[10px] font-mono tracking-widest text-black/40 uppercase mb-2 block">Level 02</span>
+<h3 class="text-2xl font-headline font-bold text-black uppercase">Professional</h3>
+</div>
+<div class="mb-8 flex items-baseline gap-1">
+<span class="text-5xl font-mono font-bold text-black">$39</span>
+<span class="text-black/60 uppercase text-xs font-mono">/ mo (billed yearly)</span>
+</div>
+<p class="text-black/70 text-sm mb-10 leading-relaxed">
+                    Designed for production-ready clusters requiring dedicated high-speed throughput.
+                </p>
+<div class="space-y-4 mb-12 flex-grow">
+<div class="flex items-center gap-3 text-sm text-black">
+<span class="material-symbols-outlined text-black text-lg" data-icon="bolt">bolt</span>
+<span class="font-semibold">Unlimited requests</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-black">
+<span class="material-symbols-outlined text-black text-lg" data-icon="priority_high">priority_high</span>
+<span>Priority 24/7 support</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-black">
+<span class="material-symbols-outlined text-black text-lg" data-icon="analytics">analytics</span>
+<span>Advanced Dashboard</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-black">
+<span class="material-symbols-outlined text-black text-lg" data-icon="model_training">model_training</span>
+<span>1 Custom model slot</span>
+</div>
+</div>
+<button class="w-full bg-black text-white py-5 text-sm font-bold tracking-tighter uppercase hover:bg-black/80 transition-all duration-300">
+                    Şimdi Başla
+                </button>
+</div>
+<!-- Enterprise -->
+<div class="bg-surface-container-low p-8 flex flex-col group hover:bg-surface-container transition-colors duration-300">
+<div class="mb-8">
+<span class="text-[10px] font-mono tracking-widest text-outline uppercase mb-2 block">Level 03</span>
+<h3 class="text-2xl font-headline font-bold text-white uppercase">Enterprise</h3>
+</div>
+<div class="mb-8 flex items-baseline gap-1">
+<span class="text-4xl font-mono font-bold text-white">CUSTOM</span>
+</div>
+<p class="text-secondary text-sm mb-10 leading-relaxed">
+                    Full-scale infrastructure management for global monolith architectures.
+                </p>
+<div class="space-y-4 mb-12 flex-grow">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-white text-lg" data-icon="hub">hub</span>
+<span>Unlimited custom models</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-white text-lg" data-icon="verified_user">verified_user</span>
+<span>SLA &amp; Security Audit</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-white text-lg" data-icon="rocket_launch">rocket_launch</span>
+<span>Dedicated Node Manager</span>
+</div>
+</div>
+<button class="w-full border border-white/20 text-white py-4 text-sm font-bold tracking-tighter uppercase hover:bg-white hover:text-black transition-all duration-300">
+                    Şimdi Başla
+                </button>
+</div>
+</div>
+<!-- Detailed Comparison Section -->
+<section class="mt-40">
+<div class="mb-16">
+<h2 class="text-3xl font-headline font-bold text-white uppercase tracking-tighter mb-4">Granular Comparison</h2>
+<div class="h-1 w-20 bg-white"></div>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/15">
+<th class="py-6 px-4 text-outline font-mono text-[10px] uppercase tracking-widest">Capabilities</th>
+<th class="py-6 px-4 text-white font-headline font-bold uppercase">Starter</th>
+<th class="py-6 px-4 text-white font-headline font-bold uppercase bg-surface-container-low">Professional</th>
+<th class="py-6 px-4 text-white font-headline font-bold uppercase">Enterprise</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-outline-variant/10">
+<td class="py-8 px-4 font-medium text-white">Request Limits</td>
+<td class="py-8 px-4 font-mono text-secondary">1K / mo</td>
+<td class="py-8 px-4 font-mono text-white bg-surface-container-low">Unlimited</td>
+<td class="py-8 px-4 font-mono text-secondary">Unlimited + Dedicated</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-8 px-4 font-medium text-white">Priority Support</td>
+<td class="py-8 px-4 text-outline">Email only</td>
+<td class="py-8 px-4 text-white bg-surface-container-low">24/7 Priority</td>
+<td class="py-8 px-4 text-secondary">Dedicated TAM</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-8 px-4 font-medium text-white">Advanced Analytics</td>
+<td class="py-8 px-4"><span class="material-symbols-outlined text-outline/30" data-icon="remove">remove</span></td>
+<td class="py-8 px-4 bg-surface-container-low"><span class="material-symbols-outlined text-white" data-icon="check" data-weight="fill">check</span></td>
+<td class="py-8 px-4"><span class="material-symbols-outlined text-white" data-icon="check" data-weight="fill">check</span></td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-8 px-4 font-medium text-white">Custom Models</td>
+<td class="py-8 px-4 text-outline">None</td>
+<td class="py-8 px-4 text-white bg-surface-container-low">1 Active Slot</td>
+<td class="py-8 px-4 text-secondary">Unlimited</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-8 px-4 font-medium text-white">Security / SSO</td>
+<td class="py-8 px-4"><span class="material-symbols-outlined text-outline/30" data-icon="remove">remove</span></td>
+<td class="py-8 px-4 text-outline bg-surface-container-low">Add-on available</td>
+<td class="py-8 px-4 text-white">Included</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Dynamic Visual Intermission -->
+<section class="my-32">
+<div class="h-[400px] w-full bg-surface-container-low relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 opacity-40 mix-blend-overlay">
+<img alt="Abstract digital network" class="w-full h-full object-cover" data-alt="Monochromatic abstract digital landscape with geometric nodes and lines representing a complex neural network system" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk5vwzJ7Jg13fE_qX00w4WQlQdmZ_VUmvdTRorDqVgPVV3En45sYwOgba_lHdkjhnY7d6fIBfOV0P9FoMoCrB9qH-EECrJhudwgkgrHkhTdouMkb_ou7llB9-XIreo-G3Qltpr0MPsJjdroMACUt0q6hCPq6vTPPshMLI4f95KTgpd6ObqrXKDgJQPsD5b1hpoHZMLStbcU0hAXCIqLPuIpHvkpXZZtbc-vPbJRKR6ugCO1QspE8H3f3Sx1TWBI1CMKZn45ER4H3I"/>
+</div>
+<div class="relative z-10 text-center px-6">
+<h2 class="text-3xl font-headline font-bold text-white uppercase mb-6 tracking-tighter">Ready to orchestrate?</h2>
+<p class="text-secondary max-w-md mx-auto mb-8 font-label text-sm uppercase tracking-widest">Join 400+ enterprises running Vexorph architecture.</p>
+<button class="bg-white text-black px-12 py-4 font-headline font-bold text-lg uppercase hover:scale-95 transition-transform duration-200">
+                        GET STARTED NOW
+                    </button>
+</div>
+</div>
+</section>
+<!-- FAQs (Asymmetric layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-20">
+<div>
+<h3 class="text-4xl font-headline font-bold text-white uppercase mb-8 leading-none">Frequently <br/> Asked <br/> <span class="text-gradient">Questions</span></h3>
+<p class="text-outline text-sm uppercase font-mono tracking-widest">Protocol Support Available 24/7</p>
+</div>
+<div class="space-y-12">
+<div>
+<h4 class="text-white font-bold mb-3 uppercase tracking-tight text-sm">Can I upgrade at any time?</h4>
+<p class="text-secondary text-sm leading-relaxed">Yes. Upgrades are immediate and prorated. Downgrades take effect at the end of your current billing cycle.</p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-3 uppercase tracking-tight text-sm">Do you offer academic discounts?</h4>
+<p class="text-secondary text-sm leading-relaxed">Vexorph supports the open-source and research community. Contact our team for EDU credentials.</p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-3 uppercase tracking-tight text-sm">What is a Custom Model slot?</h4>
+<p class="text-secondary text-sm leading-relaxed">A slot allows you to upload and serve a proprietary fine-tuned LLM or specialized neural network on our hardware clusters.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 border-t border-[#474747]/15 bg-[#0a0a0a]">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-7xl mx-auto">
+<div class="flex flex-col justify-between">
+<div class="text-[#c8c6c5] font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest">
+                    © 2024 VEXORPH. ORCHESTRATING THE MONOLITH.
+                </div>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-4 md:justify-end">
+<a class="text-[#c8c6c5] hover:text-white transition-opacity font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest" href="#">Documentation</a>
+<a class="text-[#c8c6c5] hover:text-white transition-opacity font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest" href="#">Changelog</a>
+<a class="text-[#c8c6c5] hover:text-white transition-opacity font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest" href="#">Security</a>
+<a class="text-[#c8c6c5] hover:text-white transition-opacity font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

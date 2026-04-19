@@ -1,0 +1,118 @@
+.root {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--color-on-surface-muted);
+  font-size: 15px;
+}
+
+.headerRight {
+  display: flex;
+  gap: 24px;
+}
+
+.metric {
+  background: var(--color-surface-low);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-on-surface-muted);
+  text-transform: uppercase;
+}
+.metric strong {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.content {
+  animation: slide-up 0.4s var(--ease-premium);
+}
+
+.tableWrap {
+  background: var(--color-surface-low);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  background: var(--color-surface-container);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: var(--color-on-surface-muted);
+  font-size: 14px;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover { background: var(--color-surface-container); }
+
+.modelId {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.mono { font-family: var(--font-mono); font-size: 13px; }
+
+.offlineRow td { opacity: 0.5; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--color-secondary);
+}

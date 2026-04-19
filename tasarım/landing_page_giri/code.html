@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VEXORPH | Yapay Zeka Maliyetlerinizi Yönetin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#ffffff",
+                    "on-background": "#e5e2e1",
+                    "tertiary": "#e2e2e2",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-container-low": "#1c1b1b",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-tint": "#c6c6c7",
+                    "primary-container": "#d4d4d4",
+                    "tertiary-fixed-dim": "#474747",
+                    "error": "#ffb4ab",
+                    "inverse-primary": "#5d5f5f",
+                    "inverse-on-surface": "#313030",
+                    "tertiary-fixed": "#5e5e5e",
+                    "on-tertiary-fixed-variant": "#e2e2e2",
+                    "on-tertiary": "#1b1b1b",
+                    "on-secondary": "#1c1b1b",
+                    "surface-container-highest": "#353534",
+                    "on-primary-container": "#000000",
+                    "primary-fixed-dim": "#454747",
+                    "surface-container-high": "#2a2a2a",
+                    "secondary-container": "#474746",
+                    "secondary-fixed-dim": "#adabaa",
+                    "tertiary-container": "#919191",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#ffffff",
+                    "error-container": "#93000a",
+                    "surface": "#131313",
+                    "primary-fixed": "#5d5f5f",
+                    "inverse-surface": "#e5e2e1",
+                    "on-surface-variant": "#c6c6c6",
+                    "outline-variant": "#474747",
+                    "on-secondary-container": "#e5e2e1",
+                    "surface-variant": "#353534",
+                    "on-error": "#690005",
+                    "surface-dim": "#131313",
+                    "background": "#131313",
+                    "outline": "#919191",
+                    "on-primary": "#1a1c1c",
+                    "surface-container": "#201f1f",
+                    "primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3c3b3b",
+                    "secondary": "#c8c6c5",
+                    "on-tertiary-container": "#000000",
+                    "on-primary-fixed-variant": "#e2e2e2",
+                    "secondary-fixed": "#c8c6c5",
+                    "surface-bright": "#3a3939"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "mono": ["JetBrains Mono"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(58, 57, 57, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #C8C6C5 100%);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255,255,255,0.15);
+        }
+        .no-line { border: none !important; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1440px] mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-white font-headline">VEXORPH</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline tracking-tighter text-sm uppercase text-white border-b-2 border-white pb-1" href="#">Product</a>
+<a class="font-headline tracking-tighter text-sm uppercase text-[#C8C6C5] hover:text-white transition-colors" href="#">Solutions</a>
+<a class="font-headline tracking-tighter text-sm uppercase text-[#C8C6C5] hover:text-white transition-colors" href="#">Pricing</a>
+<a class="font-headline tracking-tighter text-sm uppercase text-[#C8C6C5] hover:text-white transition-colors" href="#">Docs</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-white cursor-pointer hover:bg-[#2A2A2A] p-2 rounded-lg transition-all">language</span>
+<button class="font-headline tracking-tighter text-sm uppercase text-[#C8C6C5] hover:text-white">Login</button>
+<button class="signature-gradient text-on-primary font-headline tracking-tighter text-sm uppercase px-6 py-2.5 rounded-md font-bold active:scale-95 transition-all">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden px-8">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/4 -right-1/4 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-white/5 rounded-full blur-[100px]"></div>
+<div class="absolute inset-0 opacity-10" data-alt="abstract technical grid pattern with small dots across a deep charcoal background conveying a sense of scale and precision" style="background-image: radial-gradient(circle at 2px 2px, #474747 1px, transparent 0); background-size: 40px 40px;"></div>
+</div>
+<div class="max-w-[1440px] mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/10 border border-outline-variant/15 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-mono tracking-widest uppercase text-primary">System Online: v2.4.0</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-headline font-bold tracking-[-0.04em] leading-[0.95] text-white">
+                        Yapay Zeka <br/>
+<span class="text-secondary">Maliyetlerinizi</span> <br/>
+                        Yönetin
+                    </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl font-light leading-relaxed">
+                        Akıllı LLM Orkestrasyon ile <span class="text-white font-medium italic underline decoration-1 underline-offset-4">%60 Tasarruf Sağlayın</span>. Tek bir API ile tüm sağlayıcıları kontrol edin.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="signature-gradient text-on-primary px-10 py-5 rounded-md font-headline font-bold text-lg tracking-tighter uppercase active:scale-95 transition-all shadow-xl shadow-black/40">
+                            Ücretsiz Deneyin
+                        </button>
+<button class="bg-surface-container-highest text-white px-10 py-5 rounded-md font-headline font-bold text-lg tracking-tighter uppercase hover:bg-surface-bright active:scale-95 transition-all border border-outline-variant/10">
+                            Planları Gör
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 hidden lg:block">
+<div class="bg-surface-container-low p-1 rounded-lg border border-outline-variant/15 shadow-2xl relative">
+<div class="absolute -top-4 -right-4 bg-primary text-on-primary px-4 py-2 font-mono text-xs font-bold rounded-sm shadow-lg">
+                            ACTIVE_NODES: 12
+                        </div>
+<div class="bg-surface-container-lowest rounded-sm p-6 overflow-hidden">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<div class="space-y-4 font-mono text-xs">
+<div class="flex justify-between items-center text-primary-container/40">
+<span>POST /v1/orchestrate</span>
+<span>2.4ms</span>
+</div>
+<div class="p-3 bg-surface-container-high rounded-sm border-l-2 border-primary text-secondary">
+<span class="text-primary-container/60">"routing_logic":</span> "cost_optimized",
+                                    <br/>
+<span class="text-primary-container/60">"selected_provider":</span> "Vexorph-Compute-Alpha"
+                                </div>
+<div class="grid grid-cols-4 gap-2">
+<div class="h-12 bg-surface-container-high/50 rounded-sm"></div>
+<div class="h-12 bg-primary/20 rounded-sm"></div>
+<div class="h-12 bg-surface-container-high/50 rounded-sm"></div>
+<div class="h-12 bg-surface-container-high/50 rounded-sm"></div>
+</div>
+<div class="text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+<span>Efficiency increased by 64.2%...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-20 bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="space-y-1">
+<div class="text-4xl font-headline font-bold text-white">4.2B+</div>
+<div class="text-xs font-mono uppercase tracking-widest text-outline">Processed Tokens</div>
+</div>
+<div class="space-y-1">
+<div class="text-4xl font-headline font-bold text-white">99.99%</div>
+<div class="text-xs font-mono uppercase tracking-widest text-outline">Uptime SLA</div>
+</div>
+<div class="space-y-1">
+<div class="text-4xl font-headline font-bold text-white">12ms</div>
+<div class="text-xs font-mono uppercase tracking-widest text-outline">Avg. Latency</div>
+</div>
+<div class="space-y-1">
+<div class="text-4xl font-headline font-bold text-white">120+</div>
+<div class="text-xs font-mono uppercase tracking-widest text-outline">LLM Models</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-32 px-8">
+<div class="max-w-[1440px] mx-auto">
+<div class="mb-20 space-y-4">
+<h2 class="text-4xl md:text-6xl font-headline font-bold tracking-tight text-white max-w-3xl">
+                        Mühendislik Harikası <br/>
+<span class="text-secondary">Orkestrasyon Araçları</span>
+</h2>
+<div class="h-1 w-24 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Smart Routing -->
+<div class="md:col-span-2 bg-surface-container-low p-10 rounded-lg group hover:bg-surface-container-high transition-colors duration-500">
+<div class="flex flex-col h-full justify-between gap-12">
+<div class="space-y-4">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">alt_route</span>
+<h3 class="text-3xl font-headline font-bold text-white">Smart Routing</h3>
+<p class="text-on-surface-variant max-w-md text-lg">Query karmaşıklığına göre en verimli modeli anlık olarak belirler. Kaliteden ödün vermeden maliyetleri minimize edin.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-md border border-outline-variant/10">
+<div class="flex items-end gap-2 h-24">
+<div class="flex-1 bg-outline-variant/20 h-[30%]"></div>
+<div class="flex-1 bg-outline-variant/20 h-[50%]"></div>
+<div class="flex-1 bg-primary h-[90%]"></div>
+<div class="flex-1 bg-outline-variant/20 h-[40%]"></div>
+<div class="flex-1 bg-outline-variant/20 h-[65%]"></div>
+<div class="flex-1 bg-outline-variant/20 h-[20%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Fast Response -->
+<div class="bg-surface-container-low p-10 rounded-lg group hover:bg-surface-container-high transition-colors duration-500">
+<div class="space-y-6">
+<span class="material-symbols-outlined text-4xl text-primary">bolt</span>
+<h3 class="text-2xl font-headline font-bold text-white">Fast Response</h3>
+<p class="text-on-surface-variant">Global CDN ağı ile her zaman en hızlı yanıt süresi. Gecikmeyi (latency) geçmişte bırakın.</p>
+</div>
+</div>
+<!-- Uninterrupted Access -->
+<div class="bg-surface-container-low p-10 rounded-lg group hover:bg-surface-container-high transition-colors duration-500">
+<div class="space-y-6">
+<span class="material-symbols-outlined text-4xl text-primary">shield</span>
+<h3 class="text-2xl font-headline font-bold text-white">Uninterrupted Access</h3>
+<p class="text-on-surface-variant">Failover mekanizması sayesinde bir sağlayıcı çökerse diğeri anında devreye girer. Kesintisiz servis.</p>
+</div>
+</div>
+<!-- Auto Cost Controller -->
+<div class="bg-surface-container-low p-10 rounded-lg group hover:bg-surface-container-high transition-colors duration-500">
+<div class="space-y-6">
+<span class="material-symbols-outlined text-4xl text-primary">account_balance_wallet</span>
+<h3 class="text-2xl font-headline font-bold text-white">Auto Cost Controller</h3>
+<p class="text-on-surface-variant">Bütçe sınırlarınızı belirleyin, VEXORPH harcamaları otonom olarak yönetsin ve optimize etsin.</p>
+</div>
+</div>
+<!-- Multi-Provider -->
+<div class="bg-surface-container-low p-10 rounded-lg group hover:bg-surface-container-high transition-colors duration-500">
+<div class="space-y-6">
+<span class="material-symbols-outlined text-4xl text-primary">hub</span>
+<h3 class="text-2xl font-headline font-bold text-white">Multi-Provider</h3>
+<p class="text-on-surface-variant">OpenAI, Anthropic, Google ve Meta modellerini tek bir merkezi dashboard üzerinden yönetin.</p>
+</div>
+</div>
+<!-- Real-time Stats -->
+<div class="md:col-span-3 bg-surface-container-low p-12 rounded-lg flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2 space-y-6">
+<span class="material-symbols-outlined text-4xl text-primary">monitoring</span>
+<h3 class="text-4xl font-headline font-bold text-white">Real-time Stats</h3>
+<p class="text-on-surface-variant text-xl">Harcama analitiği, token kullanımı ve performans metriklerini anlık olarak takip edin. Her kuruşun nereye gittiğini görün.</p>
+</div>
+<div class="md:w-1/2 w-full">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded border border-outline-variant/10">
+<div class="text-xs uppercase text-outline mb-2">Cost Saved</div>
+<div class="text-3xl font-mono text-primary">$12,450.00</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded border border-outline-variant/10">
+<div class="text-xs uppercase text-outline mb-2">Avg. Score</div>
+<div class="text-3xl font-mono text-primary">9.8/10</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-8">
+<div class="max-w-[1200px] mx-auto bg-surface-container-high p-16 md:p-24 rounded-xl text-center space-y-12 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 blur-[100px] -z-10"></div>
+<h2 class="text-5xl md:text-7xl font-headline font-bold tracking-tight text-white leading-tight">
+                    Geleceğin Yapay Zeka <br/> Altyapısına Bugün Geçin
+                </h2>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="signature-gradient text-on-primary px-12 py-6 rounded-md font-headline font-bold text-xl tracking-tighter uppercase active:scale-95 transition-all">
+                        Şimdi Ücretsiz Başlayın
+                    </button>
+<div class="text-[#C8C6C5] font-mono text-sm">
+                        Kredi kartı gerektirmez. 14 gün ücretsiz deneme.
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#474747]/15 bg-[#0A0A0A]">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-16 w-full max-w-[1440px] mx-auto">
+<div class="flex flex-col gap-6 items-center md:items-start">
+<div class="text-xl font-black text-white font-headline">VEXORPH</div>
+<p class="font-['Inter'] text-xs text-[#C8C6C5] text-center md:text-left">
+                    © 2024 VEXORPH. Orchestrating the future of intelligence.
+                </p>
+</div>
+<div class="flex flex-wrap gap-10 mt-12 md:mt-0 justify-center">
+<a class="font-['Inter'] text-xs text-[#474747] hover:text-white transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs text-[#474747] hover:text-white transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs text-[#474747] hover:text-white transition-colors duration-200" href="#">Security</a>
+<a class="font-['Inter'] text-xs text-[#474747] hover:text-white transition-colors duration-200" href="#">Status</a>
+<a class="font-['Inter'] text-xs text-[#474747] hover:text-white transition-colors duration-200" href="#">LinkedIn</a>
+<a class="font-['Inter'] text-xs text-[#474747] hover:text-white transition-colors duration-200" href="#">GitHub</a>
+</div>
+</div>
+</footer>
+</body></html>

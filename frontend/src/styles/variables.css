@@ -1,0 +1,62 @@
+/* ─── VEXORPH Design System — The Obsidian Monolith ─────────────────────── */
+
+:root {
+  /* ── Surface Hierarchy ── */
+  --color-bg:                  #0a0a0a;
+  --color-surface:             #131313;
+  --color-surface-low:         #1c1b1b;
+  --color-surface-container:   #201f1f;
+  --color-surface-high:        #2a2a2a;
+  --color-surface-highest:     #353534;
+  --color-surface-bright:      #3a3939;
+
+  /* ── Primary / Text ── */
+  --color-primary:             #ffffff;
+  --color-on-primary:          #1a1c1c;
+  --color-secondary:           #c8c6c5;
+  --color-on-surface:          #e5e2e1;
+  --color-on-surface-muted:    #c6c6c6;
+  --color-outline:             #919191;
+  --color-outline-variant:     #474747;
+
+  /* ── Accent / Status ── */
+  --color-error:               #ffb4ab;
+  --color-success:             #a8d5a2;
+  --color-warning:             #f5d08a;
+  --color-cache-hit:           #7ecff5;
+
+  /* ── Typography ── */
+  --font-headline:  'Space Grotesk', sans-serif;
+  --font-body:      'Inter', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  /* ── Spacing ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Radius ── */
+  --radius-sm:   2px;
+  --radius-md:   6px;
+  --radius-lg:   10px;
+  --radius-xl:   16px;
+  --radius-full: 999px;
+
+  /* ── Motion ── */
+  --ease-premium:  cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+
+  /* ── Gradients ── */
+  --gradient-signature: linear-gradient(135deg, #ffffff 0%, #c8c6c5 100%);
+  --gradient-glow:      radial-gradient(ellipse at center, rgba(255,255,255,0.06) 0%, transparent 70%);
+
+  /* ── Sidebar width ── */
+  --sidebar-w: 240px;
+}

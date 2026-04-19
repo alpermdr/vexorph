@@ -1,0 +1,9 @@
+Model,Input / 1M tokens,Output / 1M tokens,Context Window
+Claude Opus 4.6,$5.00,$25.00,1.0M
+Claude Opus 4.5,$5.00,$25.00,200K
+Claude Sonnet 4.6,$3.00,$15.00,1.0M
+Claude Sonnet 4.5,$3.00,$15.00,200K
+Claude Haiku 4.5,$1.00,$5.00,200K
+Claude 3.5 Sonnet,$3.00,$15.00,200K
+Claude 3.5 Haiku,$0.80,$4.00,200K
+Claude 3 Haiku,$0.25,$1.25,200K
