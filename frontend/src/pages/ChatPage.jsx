@@ -12,6 +12,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [selectedModel, setSelectedModel] = useState(null); // null means Auto-Optimize (Router)
   const [routerLogic, setRouterLogic] = useState('cost_optimized');
   
   const bottomRef = useRef(null);
@@ -40,7 +41,8 @@ export default function ChatPage() {
           ...newMsgs.map(m => ({ role: m.role, content: m.content }))
         ],
         key: userKey,
-        router_logic: routerLogic
+        router_logic: routerLogic,
+        respondent_model: selectedModel
       };
 
       const res = await api.post('/process', payload);
@@ -93,13 +95,32 @@ export default function ChatPage() {
         
         <div className={styles.headerRight}>
           <select 
+            value={selectedModel || ''} 
+            onChange={e => setSelectedModel(e.target.value || null)}
+            className={styles.routerSelect}
+            style={{ marginRight: '8px', borderColor: !selectedModel ? 'var(--color-primary)' : '' }}
+          >
+            <option value="">✨ Vexorph AI (Auto-Optimize)</option>
+            <optgroup label="Premium Models (15x Credits)">
+              <option value="gpt-4o">GPT-4o</option>
+              <option value="claude-3-5-sonnet-20240620">Claude 3.5 Sonnet</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+            </optgroup>
+            <optgroup label="Economic Models (1x Credits)">
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              <option value="gpt-4o-mini">GPT-4o Mini</option>
+              <option value="llama-3.1-8b">Llama 3.1 8B</option>
+            </optgroup>
+          </select>
+
+          <select 
             value={routerLogic} 
             onChange={e => setRouterLogic(e.target.value)}
             className={styles.routerSelect}
           >
             <option value="cost_optimized">Cost Optimized</option>
-            <option value="speed_optimized">Speed Optimized</option>
-            <option value="accuracy_optimized">Accuracy Optimized</option>
+            <option value="balanced">Balanced</option>
+            <option value="quality_optimized">Quality High</option>
           </select>
         </div>
       </header>
@@ -130,16 +151,8 @@ export default function ChatPage() {
                     )}
                   </div>
                   
-                  {/* Metadata pill for assistant */}
-                  {msg.metadata && (
-                    <div className={styles.metadataPill}>
-                      <span>{msg.metadata.provider}/{msg.metadata.model}</span>
-                      <span className={styles.metaSep}>•</span>
-                      <span>{msg.metadata.time?.toFixed(0)}ms</span>
-                      <span className={styles.metaSep}>•</span>
-                      <span style={{ color: 'var(--color-success)' }}>${msg.metadata.cost?.toFixed(5)}</span>
-                    </div>
-                  )}
+                  {/* Metadata pill for assistant removed as per user request */}
+                  {/* Metadata removed */}
                 </div>
               </div>
             ))}

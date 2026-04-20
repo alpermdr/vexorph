@@ -10,8 +10,7 @@ const NAV = [
   { to: '/dashboard/chat',    icon: 'chat',            label: 'Chat' },
   { to: '/dashboard/cluster', icon: 'hub',             label: 'VexaCluster' },
   { to: '/dashboard/team',    icon: 'groups',          label: 'Team' },
-  { to: '/dashboard/models',  icon: 'model_training',  label: 'Models' },
-  { to: '/dashboard/usage',   icon: 'monitoring',      label: 'Usage' },
+  { to: '/dashboard/purchase',icon: 'shopping_cart',    label: 'Purchase' },
   { to: '/dashboard/settings',icon: 'tune',            label: 'Settings' },
 ];
 
@@ -29,7 +28,11 @@ export default function Sidebar() {
     <aside className={styles.sidebar}>
       {/* Logo */}
       <div className={styles.logo}>
-        <img src={theme === 'dark' ? logoIconBlack : logoIcon} alt="VEXORPH Logo" style={{ height: 24 }} />
+        <img 
+          src={theme === 'dark' ? logoIcon : logoIconBlack} 
+          alt="VEXORPH Logo" 
+          style={{ height: 24, mixBlendMode: theme === 'dark' ? 'screen' : 'multiply' }} 
+        />
         <span className={styles.logoText}>VEXORPH</span>
       </div>
 

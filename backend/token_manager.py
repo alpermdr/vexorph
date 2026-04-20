@@ -130,25 +130,42 @@ def check_limit(username: str, estimated_tokens: int = 0) -> tuple:
     return allowed, info
 
 
-def add_usage(username: str, tokens: int, multiplier: float = 1.0) -> Dict[str, Any]:
+# ── Credit Multipliers ───────────────────────────────────────────────────────
+
+CREDIT_MULTIPLIERS = {
+    # Economic Models (1 Token = 1 Credit)
+    "gemini-2.0-flash": 1.0,
+    "llama-3.1-8b": 1.0,
+    "mistral-nemo": 1.0,
+    "gpt-4o-mini": 1.0,
+    
+    # Premium Models (1 Token = 15 Credits)
+    "gpt-4o": 15.0,
+    "claude-3-5-sonnet-20240620": 15.0,
+    "gemini-1.5-pro": 15.0,
+    
+    # Default fallback
+    "default": 1.0
+}
+
+def add_usage(username: str, tokens: int, model_id: str = "default") -> Dict[str, Any]:
     """
-    Add *tokens* to *username*'s running total with optional multiplier.
+    Add credits to *username*'s running total based on the model's multiplier.
     Returns updated usage.
     """
-    billed_tokens = int(tokens * multiplier)
+    multiplier = CREDIT_MULTIPLIERS.get(model_id, CREDIT_MULTIPLIERS["default"])
+    billed_credits = int(tokens * multiplier)
+    
     conn = _get_conn()
     _ensure_user(conn, username)
     conn.execute(
         "UPDATE token_usage SET tokens_used = tokens_used + ? WHERE username = ?",
-        (billed_tokens, username),
+        (billed_credits, username),
     )
     conn.commit()
     conn.close()
     
-    if multiplier > 1.0:
-        logger.info(f"📊 {billed_tokens} tokens billed to '{username}' ({tokens} raw x {multiplier}x multiplier)")
-    else:
-        logger.info(f"📊 {tokens} tokens billed to '{username}'")
+    logger.info(f"📊 {billed_credits} credits billed to '{username}' ({tokens} tokens x {multiplier}x multiplier for {model_id})")
         
     return get_usage(username)
 

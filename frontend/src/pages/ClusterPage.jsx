@@ -91,24 +91,10 @@ export default function ClusterPage() {
             </div>
           ) : results ? (
             <div className={styles.resultsWrap}>
-              <div className={styles.resultHeader}>
-                <span className="material-symbols-outlined" style={{ color: 'var(--color-success)' }}>check_circle</span>
-                <h2>Synthesis Complete</h2>
-                <div className={styles.stats}>
-                  <div className={styles.statItem}>
-                    <span>COST</span>
-                    <strong>${results.total_cost?.toFixed(5)}</strong>
-                  </div>
-                  <div className={styles.statItem}>
-                    <span>TOKENS</span>
-                    <strong>{results.tokens_used?.toLocaleString() || (results.base_tokens * results.mpde_multiplier).toLocaleString()}</strong>
-                  </div>
-                  <div className={styles.statItem}>
-                    <span>MULTIPLIER</span>
-                    <strong>{results.mpde_multiplier}x</strong>
-                  </div>
+                <div className={styles.resultHeader}>
+                  <span className="material-symbols-outlined" style={{ color: 'var(--color-success)' }}>check_circle</span>
+                  <h2>Synthesis Complete</h2>
                 </div>
-              </div>
               <div className={styles.resultBody}>
                 <MarkdownRenderer content={results.synthesis} />
               </div>

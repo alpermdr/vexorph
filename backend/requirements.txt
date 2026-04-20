@@ -12,4 +12,5 @@ gunicorn
 passlib[bcrypt]
 bcrypt
 tiktoken
+sqlmodel
 

@@ -11,9 +11,8 @@ import LoginPage from './pages/LoginPage';
 import ChatPage from './pages/ChatPage';
 import SettingsPage from './pages/SettingsPage';
 import ClusterPage from './pages/ClusterPage';
-import UsagePage from './pages/UsagePage';
-import ModelsPage from './pages/ModelsPage';
 import TeamPage from './pages/TeamPage';
+import PurchasePage from './pages/PurchasePage';
 
 export default function App() {
   const { isAuthenticated } = useAuth();
@@ -34,8 +33,7 @@ export default function App() {
           <Route path="chat" element={<ChatPage />} />
           <Route path="cluster" element={<ClusterPage />} />
           <Route path="team" element={<TeamPage />} />
-          <Route path="models" element={<ModelsPage />} />
-          <Route path="usage" element={<UsagePage />} />
+          <Route path="purchase" element={<PurchasePage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
 

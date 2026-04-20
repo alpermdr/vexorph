@@ -39,12 +39,15 @@ class TaskComplexity(Enum):
 # ── Tier Model Lists ──────────────────────────────────────────────────────
 
 TIER_1_MODELS = [
+    "groq/llama-3.3-70b-versatile",
     "gemini/gemini-2.5-flash-lite",
     "gemini/gemini-2.5-flash",
     "gemini/gemini-2.0-flash",
 ]
 
 TIER_2_MODELS = [
+    "anthropic/claude-4.7-opus",
+    "groq/llama-3.1-405b-reasoning",
     "anthropic/claude-4.6",
     "anthropic/claude-3-5-sonnet-20241022",
     "openai/gpt-4o",

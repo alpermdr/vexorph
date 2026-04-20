@@ -167,13 +167,13 @@ class PromptAnalyzer:
         """
         
         # Cost tiers — Tier 1 / 2 / 3 (direct provider IDs only)
-        ULTRA_CHEAP = ["gemini/gemini-2.5-flash-lite", "gemini/gemini-2.5-flash", "deepseek/deepseek-chat"]
+        ULTRA_CHEAP = ["gemini/gemini-2.5-flash-lite", "groq/llama-3.3-70b-versatile", "gemini/gemini-2.5-flash", "deepseek/deepseek-chat"]
         BUDGET = [
-            "gemini/gemini-2.5-flash", "gemini/gemini-2.0-flash",
+            "groq/llama-3.3-70b-versatile", "gemini/gemini-2.5-flash", "gemini/gemini-2.0-flash",
             "gemini/gemini-1.5-flash", "openai/gpt-4o-mini", "anthropic/claude-3-5-haiku-20241022"
         ]
-        BALANCED = ["gemini/gemini-2.5-pro", "gemini/gemini-1.5-pro", "deepseek/deepseek-reasoner"]
-        PREMIUM = ["anthropic/claude-4.6", "anthropic/claude-3-5-sonnet-20241022", "openai/gpt-4o", "anthropic/claude-3-7-sonnet-20250219", "gemini/gemini-2.5-pro"]
+        BALANCED = ["groq/llama-3.1-405b-reasoning", "gemini/gemini-2.5-pro", "gemini/gemini-1.5-pro", "deepseek/deepseek-reasoner"]
+        PREMIUM = ["anthropic/claude-4.7-opus", "anthropic/claude-4.6", "anthropic/claude-sonnet-4-5", "anthropic/claude-3-5-sonnet-20241022", "openai/gpt-4o", "anthropic/claude-3-7-sonnet-20250219", "gemini/gemini-2.5-pro"]
         
         # Default to BUDGET (safe middle ground)
         recommended_tier = BUDGET

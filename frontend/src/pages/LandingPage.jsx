@@ -8,7 +8,7 @@ import styles from './LandingPage.module.css';
 
 const TRANSLATIONS = {
   en: {
-    nav: { analytics: 'Analytics', orchestration: 'Orchestration', platform: 'Platform', login: 'LOGIN' },
+    nav: { orchestration: 'Orchestration', platform: 'Platform', login: 'LOGIN' },
     hero: {
       title: ['Smart LLM', 'Orchestration'],
       sub: 'Reduce LLM costs by up to 89.1% using Predictive Routing and Semantic Caching. Achieve 100% failover resilience across OpenAI, Anthropic, and Google.',
@@ -19,7 +19,7 @@ const TRANSLATIONS = {
       worldwide: 'GLOBAL AI MARKET',
       users: 'Active Enterprise Users',
       tasks: 'Daily AI Queries',
-      chart: 'World LLM Usage by Year'
+      chart: 'World LLM Growth by Year'
     },
     about: {
       highlight: 'The Strategic Software',
@@ -34,7 +34,7 @@ const TRANSLATIONS = {
       features: [
         { title: 'Accessible Power', desc: 'Sophisticated orchestration made simple through a premium user interface.' },
         { title: 'Team Collaboration', desc: 'Invite your entire team to manage and monitor AI assets in one central hub.' },
-        { title: 'Visual Analytics', desc: 'Understand your AI ROI through clear, actionable visual reports.' }
+        { title: 'Secure Execution', desc: 'Enterprise-grade security protocols for all your AI interactions.' }
       ]
     },
     routing: {
@@ -79,7 +79,7 @@ const TRANSLATIONS = {
     }
   },
   tr: {
-    nav: { analytics: 'Analiz', orchestration: 'Orkestrasyon', platform: 'Platform', login: 'GİRİŞ' },
+    nav: { orchestration: 'Orkestrasyon', platform: 'Platform', login: 'GİRİŞ' },
     hero: {
       title: ['Akıllı LLM', 'Orkestrasyonu'],
       sub: 'Akıllı yönlendirme ve gelişmiş önbellekleme teknolojisiyle yapay zeka maliyetlerinizi %89.1 oranında azaltın. Kesintisiz altyapı desteğiyle projelerinizi güvence altına alın.',
@@ -90,7 +90,7 @@ const TRANSLATIONS = {
       worldwide: 'KÜRESEL AI PAZARI',
       users: 'Aktif Kurumsal Kullanıcılar',
       tasks: 'Günlük AI Sorguları',
-      chart: 'Yıllara Göre Dünya LLM Kullanımı'
+      chart: 'Yıllara Göre Dünya LLM Büyümesi'
     },
     about: {
       highlight: 'Stratejik Yazılım',
@@ -105,7 +105,7 @@ const TRANSLATIONS = {
       features: [
         { title: 'Erişilebilir Güç', desc: 'Üst düzey orkestrasyon, herkesin kullanabileceği basit bir arayüzle sunulur.' },
         { title: 'Ekip İşbirliği', desc: 'Tüm ekibinizi yapay zeka varlıklarını tek bir merkezden yönetmeye davet edin.' },
-        { title: 'Görsel Analitik', desc: 'Net ve anlaşılır raporlarla ne kadar tasarruf ettiğinizi anlık olarak görün.' }
+        { title: 'Güvenli İşlem', desc: 'Tüm yapay zeka etkileşimleriniz için kurumsal düzeyde güvenlik protokolleri.' }
       ]
     },
     routing: {
@@ -219,7 +219,15 @@ export default function LandingPage() {
   const [purchasedKey, setPurchasedKey] = useState('');
   const [purchaseLoading, setPurchaseLoading] = useState(false);
   const [purchaseError, setPurchaseError] = useState('');
+  const [selectedTier, setSelectedTier] = useState(null);
+  const [purchasedTier, setPurchasedTier] = useState(null);
   const [lang, setLang] = useState('en');
+
+  const TIERS = [
+    { id: 'starter', name: 'Starter', tokens: '1,000,000', tokensShort: '1M', price: '$29', icon: 'bolt', features: ['1M Credit Allocation', 'Economic Models (1x)', 'Standard Support'], checkoutUrl: 'https://vexorph.lemonsqueezy.com/checkout/buy/starter' },
+    { id: 'plus', name: 'Plus', tokens: '5,000,000', tokensShort: '5M', price: '$79', icon: 'diamond', features: ['5M Credit Allocation', 'Premium Models (15x)', 'Priority Routing'], popular: true, checkoutUrl: 'https://vexorph.lemonsqueezy.com/checkout/buy/plus' },
+    { id: 'pro', name: 'Pro', tokens: '10,000,000', tokensShort: '10M', price: '$149', icon: 'rocket_launch', features: ['10M Credit Allocation', 'Agent Swarm Access', 'Full Suite'], checkoutUrl: 'https://vexorph.lemonsqueezy.com/checkout/buy/pro' },
+  ];
 
   const t = (path) => {
     const keys = path.split('.');
@@ -233,31 +241,43 @@ export default function LandingPage() {
 
   const toggleLang = () => setLang(l => l === 'en' ? 'tr' : 'en');
 
-  const handlePurchase = async () => {
+  const handlePurchase = () => {
     setPurchaseModalOpen(true);
     setPurchaseError('');
+    setPurchasedKey('');
+    setSelectedTier(null);
+    setPurchasedTier(null);
+  };
 
-    const existingKey = localStorage.getItem('vexorph_system_key');
-    if (existingKey) {
-      setPurchasedKey(existingKey);
-      return;
+  const handleConfirmPurchase = async (tier) => {
+    // 1. Open Lemon Squeezy Checkout
+    if (window.LemonSqueezy) {
+      window.LemonSqueezy.Url.Open(tier.checkoutUrl);
+    } else {
+      window.open(tier.checkoutUrl, '_blank');
     }
 
     setPurchaseLoading(true);
+    setPurchaseError('');
     setPurchasedKey('');
-    try {
-      const res = await api.post('/api/purchase');
-      if (res.data.success) {
-        setPurchasedKey(res.data.key);
-        localStorage.setItem('vexorph_system_key', res.data.key);
-      } else {
-        setPurchaseError('Failed to generate key.');
+
+    // 2. Simulate Payment Verification (In prod, this would wait for a webhook or status check)
+    setTimeout(async () => {
+      try {
+        const res = await api.post('/api/purchase', { tier: tier.id });
+        if (res.data.success) {
+          setPurchasedKey(res.data.key);
+          setPurchasedTier(tier);
+          localStorage.setItem('vexorph_system_key', res.data.key);
+        } else {
+          setPurchaseError('Payment not verified. Please try again.');
+        }
+      } catch (err) {
+        setPurchaseError('Verification error. Please contact support.');
+      } finally {
+        setPurchaseLoading(false);
       }
-    } catch (err) {
-      setPurchaseError('Network error while generating key.');
-    } finally {
-      setPurchaseLoading(false);
-    }
+    }, 3500);
   };
 
   useEffect(() => {
@@ -284,7 +304,6 @@ export default function LandingPage() {
             VEXORPH
           </div>
           <div className={styles.navLinks}>
-            <a href="#analytics">{t('nav.analytics')}</a>
             <a href="#orchestration">{t('nav.orchestration')}</a>
             <a href="#features">{t('nav.platform')}</a>
           </div>
@@ -332,10 +351,8 @@ export default function LandingPage() {
             <button className={styles.ctaPrimary} onClick={handlePurchase}>
               {t('hero.ctaPrimary')}
             </button>
-            <button className={styles.ctaSecondary} onClick={() => navigate('/login')}>
-              {t('hero.ctaSecondary')}
-            </button>
           </div>
+
         </div>
 
         {/* Dashboard Analytics Mockup */}
@@ -603,30 +620,72 @@ export default function LandingPage() {
       {/* ── Purchase Modal ── */}
       {purchaseModalOpen && (
         <div className={styles.modalOverlay}>
-          <div className={styles.modal}>
+          <div className={styles.modal} style={{ maxWidth: purchasedKey ? 480 : 720 }}>
             <button className={styles.closeBtn} onClick={() => setPurchaseModalOpen(false)}>
               <span className="material-symbols-outlined">close</span>
             </button>
 
             <div className={styles.modalContent}>
-              <span className="material-symbols-outlined" style={{ fontSize: 48, color: 'var(--color-primary)' }}>
-                vpn_key
-              </span>
-
-              <h2 className={styles.modalTitle}>Your System Key</h2>
-
-              {purchaseLoading ? (
-                <p>Provisioning secure key...</p>
-              ) : purchaseError ? (
-                <div className={styles.errorBox}>{purchaseError}</div>
-              ) : (
+              {purchasedKey ? (
+                /* ── Key Generated ── */
                 <>
+                  <span className="material-symbols-outlined" style={{ fontSize: 48, color: 'var(--color-success)' }}>
+                    check_circle
+                  </span>
+                  <h2 className={styles.modalTitle}>Key Activated</h2>
                   <p className={styles.dimText}>
-                    This is your unique Vexorph system key. Keep it secure, it grants full access to the orchestration engine.
+                    Your <strong>{purchasedTier?.name}</strong> key is ready — <strong>{purchasedTier?.tokens}</strong> tokens allocated.
                   </p>
                   <div className={styles.keyBox}>{purchasedKey}</div>
                   <button className={styles.ctaPrimary} onClick={() => navigate('/login')} style={{ width: '100%' }}>
                     Proceed to Dashboard
+                  </button>
+                </>
+              ) : (
+                /* ── Tier Selection ── */
+                <>
+                  <span className="material-symbols-outlined" style={{ fontSize: 48, color: 'var(--color-primary)' }}>
+                    vpn_key
+                  </span>
+                  <h2 className={styles.modalTitle}>Choose Your Plan</h2>
+                  <p className={styles.dimText}>
+                    Select a token tier for your system key. Each key is provisioned with a fixed token budget.
+                  </p>
+
+                  {purchaseError && <div className={styles.errorBox}>{purchaseError}</div>}
+
+                  <div className={styles.tierGrid}>
+                    {TIERS.map(tier => (
+                      <button
+                        key={tier.id}
+                        className={`${styles.tierCard} ${tier.popular ? styles.tierPopular : ''} ${selectedTier?.id === tier.id ? styles.tierSelected : ''}`}
+                        onClick={() => setSelectedTier(tier)}
+                        disabled={purchaseLoading}
+                      >
+                        {tier.popular && <span className={styles.popularBadge}>POPULAR</span>}
+                        <span className="material-symbols-outlined" style={{ fontSize: 28 }}>{tier.icon}</span>
+                        <span className={styles.tierName}>{tier.name}</span>
+                        <span className={styles.tierTokens}>{tier.tokensShort} Tokens</span>
+                        <span className={styles.tierPrice}>{tier.price}</span>
+                        <ul className={styles.tierFeatures}>
+                          {tier.features.map(f => (
+                            <li key={f}>
+                              <span className="material-symbols-outlined" style={{ fontSize: 14 }}>check</span>
+                              {f}
+                            </li>
+                          ))}
+                        </ul>
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    className={styles.ctaPrimary}
+                    style={{ width: '100%', opacity: selectedTier ? 1 : 0.5 }}
+                    disabled={!selectedTier || purchaseLoading}
+                    onClick={() => selectedTier && handleConfirmPurchase(selectedTier)}
+                  >
+                    {purchaseLoading ? 'Provisioning...' : selectedTier ? `Get ${selectedTier.name} Key` : 'Select a Plan'}
                   </button>
                 </>
               )}
@@ -634,6 +693,7 @@ export default function LandingPage() {
           </div>
         </div>
       )}
+
 
       {/* ── Footer ── */}
       <footer className={styles.footer}>

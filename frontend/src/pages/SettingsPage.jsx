@@ -1,28 +1,17 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
-import Input from '../components/ui/Input';
 import styles from './SettingsPage.module.css';
 
 export default function SettingsPage() {
   const { userKey } = useAuth();
   const [showKey, setShowKey] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
-  
-  // Fake state for demoing the "Generate New Key" flow matching the mockup
-  const [generatedKey, setGeneratedKey] = useState('');
 
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text);
     setSuccessMsg('Copied to clipboard');
     setTimeout(() => setSuccessMsg(''), 3000);
-  };
-
-  const handleGenerateKey = () => {
-    // In reality this would call the backend. For the UI demo:
-    setGeneratedKey('vx_' + Math.random().toString(36).substr(2, 24));
-    setSuccessMsg('New System Key generated successfully.');
-    setTimeout(() => setSuccessMsg(''), 5000);
   };
 
   return (
@@ -34,7 +23,7 @@ export default function SettingsPage() {
 
       <div className={styles.content}>
         
-        {/* Success Alert Banner (Matches api_key_basar_mesaj design) */}
+        {/* Success Alert Banner */}
         {successMsg && (
           <div className={`${styles.alert} ${styles.alertSuccess}`}>
             <span className="material-symbols-outlined">check_circle</span>
@@ -56,14 +45,14 @@ export default function SettingsPage() {
           
           <div className={styles.card}>
             <p className={styles.cardDesc}>
-              This key grants full access to the Vexorph orchestrator API and all underlying provider nodes. Keep it secure.
+              This key grants full access to the Vexorph orchestrator and all underlying provider nodes. Keep it secure.
             </p>
             
             <div className={styles.keyDisplayWrap}>
               <div className={styles.keyInputWrap}>
                 <input 
                   type={showKey ? 'text' : 'password'}
-                  value={generatedKey || userKey}
+                  value={userKey}
                   readOnly
                   className={styles.keyInput}
                 />
@@ -81,25 +70,13 @@ export default function SettingsPage() {
               <Button 
                 variant="secondary" 
                 icon="content_copy"
-                onClick={() => handleCopy(generatedKey || userKey)}
+                onClick={() => handleCopy(userKey)}
               >
                 Copy
               </Button>
             </div>
-
-            <div className={styles.dangerZone}>
-              <div className={styles.dangerText}>
-                <strong>Rotate System Key</strong>
-                <p>Generating a new key will immediately invalidate your current key. Any active API integrations will fail until updated.</p>
-              </div>
-              <Button variant="danger" onClick={handleGenerateKey}>
-                Generate New Key
-              </Button>
-            </div>
           </div>
         </div>
-
-
 
       </div>
     </div>

@@ -69,6 +69,19 @@ DEFAULT_MODELS: List[ModelInfo] = [
     ModelInfo(id="deepseek/deepseek-chat",     name="DeepSeek-V3",   provider="DeepSeek", category="fast",
               description="Fast and cost-effective chat model — emergency fallback.",
               cost_per_1m_input=0.27,  cost_per_1m_output=1.10,  priority=7),
+
+    # ── Meta Llama (via Groq) ───────────────────────────────────────────
+    ModelInfo(id="groq/llama-3.3-70b-versatile", name="Llama 3.3 70B", provider="Meta (Groq)", category="fast",
+              description="Extremely fast open-weights model, excellent for parsing and routing.",
+              cost_per_1m_input=0.59,  cost_per_1m_output=0.79,  priority=2),
+    ModelInfo(id="groq/llama-3.1-405b-reasoning", name="Llama 3.1 405B", provider="Meta (Groq)", category="logic",
+              description="Flagship open-weights model for complex reasoning and large context.",
+              cost_per_1m_input=0.79,  cost_per_1m_output=2.99,  priority=4),
+
+    # ── Anthropic Next-Gen ────────────────────────────────────────────────
+    ModelInfo(id="anthropic/claude-4.7-opus",     name="Claude 4.7 Opus", provider="Anthropic", category="logic",
+              description="The pinnacle of AI reasoning and complex task execution.",
+              cost_per_1m_input=15.0,  cost_per_1m_output=75.0,  priority=3),
 ]
 
 def _merge_models(defaults: List[ModelInfo], overrides: List[ModelInfo]) -> List[ModelInfo]:
@@ -196,6 +209,7 @@ def _has_deepseek_key() -> bool:
 _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     # Parsing: needs speed + structured JSON output
     "parsing": [
+        ("groq/llama-3.3-70b-versatile", True,  False),
         ("gemini/gemini-2.5-flash",      True,  False),
         ("gemini/gemini-2.0-flash",      True,  False),
         ("gemini/gemini-1.5-flash",      True,  False),
@@ -204,6 +218,7 @@ _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     ],
     # Articulator: needs quality output, can be slower
     "presentation": [
+        ("anthropic/claude-4.7-opus",    False, True),
         ("anthropic/claude-4.6",         False, True),
         ("anthropic/claude-sonnet-4-5",  False, True),
         ("anthropic/claude-3-7-sonnet-20250219", False, True),
@@ -216,6 +231,7 @@ _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     ],
     # Vexorph Pilot: must be cheap and fast
     "routing": [
+        ("groq/llama-3.3-70b-versatile", True,  False),
         ("gemini/gemini-2.5-flash",      True,  False),
         ("gemini/gemini-2.0-flash",      True,  False),
         ("gemini/gemini-1.5-flash",      True,  False),
@@ -224,6 +240,8 @@ _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     ],
     # General agent steps
     "agent": [
+        ("anthropic/claude-4.7-opus",    False, True),
+        ("groq/llama-3.1-405b-reasoning", True, False),
         ("anthropic/claude-4.6",         False, True),
         ("anthropic/claude-sonnet-4-5",  False, True),
         ("anthropic/claude-3-7-sonnet-20250219", False, True),
