@@ -87,21 +87,21 @@
 }
 .textarea:focus { border-color: var(--color-primary); }
 
-.sliderWrap {
-  padding: 10px 0;
-}
-.range {
-  width: 100%;
-  accent-color: var(--color-primary);
-  cursor: pointer;
-}
-.sliderMarks {
+.autoDepthBadge {
   display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-outline);
-  margin-top: 6px;
+  align-items: center;
+  gap: 8px;
+  background: rgba(var(--color-primary-rgb), 0.1);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-family: var(--font-headline);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+}
+.autoDepthBadge span.material-symbols-outlined {
+  font-size: 18px;
 }
 
 .hint {

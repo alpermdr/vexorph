@@ -28,11 +28,10 @@ export default function LoginPage() {
     setError('');
 
     try {
-      // Backend uses { key } for authentication
       const res = await api.post('/api/login', { key });
       
       if (res.data.success) {
-        login(key); // Save to context & localStorage
+        login(key); 
         navigate('/dashboard/chat');
       } else {
         setError(res.data.detail || 'Invalid system key');
@@ -50,34 +49,75 @@ export default function LoginPage() {
 
   return (
     <div className={styles.root}>
-      <div className={styles.container}>
-        <div className={styles.logoWrap}>
-          <img src={theme === 'dark' ? logoIconBlack : logoIcon} alt="VEXORPH Logo" style={{ width: 48, height: 48 }} />
+      {/* ── Left Panel (SaaS Branding) ── */}
+      <div className={styles.leftPanel}>
+        <div className={styles.leftBgGraphic}></div>
+        <div className={styles.leftContent}>
+          <h2>Accelerate Your AI Infrastructure</h2>
+          <p>
+            Join thousands of enterprise teams managing complex AI workloads with sub-second failover, strategic routing, and zero wasted capital.
+          </p>
+          <div className={styles.statGrid}>
+            <div className={styles.statItem}>
+              <span className={styles.statValue}>1.4M+</span>
+              <span className={styles.statLabel}>Active Enterprise Users</span>
+            </div>
+            <div className={styles.statItem}>
+              <span className={styles.statValue}>8.2B+</span>
+              <span className={styles.statLabel}>Daily Tasks Processed</span>
+            </div>
+          </div>
         </div>
-        
-        <h1 className={styles.title}>VEXORPH</h1>
-        <p className={styles.subtitle}>Enter your system key to authenticate.</p>
+      </div>
 
-        <form onSubmit={handleLogin} className={styles.form}>
-          <Input
-            label="System Key"
-            type="password"
-            icon="key"
-            placeholder="••••••••••••"
-            value={key}
-            onChange={(e) => setKey(e.target.value)}
-            error={error}
-            autoFocus
-          />
+      {/* ── Right Panel (Auth Form) ── */}
+      <div className={styles.rightPanel}>
+        <div className={styles.container}>
+          <div className={styles.logoWrap}>
+            <img 
+              src={theme === 'dark' ? logoIcon : logoIconBlack} 
+              alt="VEXORPH Logo" 
+              style={{ width: 40, height: 40, cursor: 'pointer' }} 
+              onClick={() => navigate('/')}
+            />
+          </div>
+          
+          <h1 className={styles.title}>Welcome back</h1>
+          <p className={styles.subtitle}>Enter your system key to access the dashboard.</p>
 
-          <Button type="submit" fullWidth loading={loading} size="lg" className={styles.submitBtn}>
-            Authenticate
-          </Button>
-        </form>
+          <div className={styles.ssoContainer}>
+            <button className={styles.ssoBtn} type="button" disabled title="SSO requires System Key">
+              <img src="https://authjs.dev/img/providers/github.svg" alt="GitHub" width={18} style={{ filter: theme === 'dark' ? 'invert(1)' : 'none' }} />
+              GitHub
+            </button>
+            <button className={styles.ssoBtn} type="button" disabled title="SSO requires System Key">
+              <img src="https://authjs.dev/img/providers/google.svg" alt="Google" width={18} />
+              Google
+            </button>
+          </div>
 
-        <div className={styles.footer}>
-          <p>Don't have a system key? Contact your cluster administrator.</p>
-          <a href="/">← Return to Base</a>
+          <div className={styles.divider}>or</div>
+
+          <form onSubmit={handleLogin} className={styles.form}>
+            <Input
+              label="System Key"
+              type="password"
+              icon="key"
+              placeholder="vX-..."
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+              error={error}
+              autoFocus
+            />
+
+            <Button type="submit" fullWidth loading={loading} size="lg" className={styles.submitBtn}>
+              Authenticate
+            </Button>
+          </form>
+
+          <div className={styles.footer}>
+            <p>Don't have a system key? <a href="#">Contact Admin</a></p>
+          </div>
         </div>
       </div>
     </div>

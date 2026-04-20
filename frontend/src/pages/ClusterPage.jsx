@@ -8,7 +8,6 @@ import styles from './ClusterPage.module.css';
 export default function ClusterPage() {
   const { userKey } = useAuth();
   const [prompt, setPrompt] = useState('');
-  const [stepCount, setStepCount] = useState(3);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
   const [error, setError] = useState('');
@@ -24,7 +23,7 @@ export default function ClusterPage() {
       const payload = {
         key: userKey,
         complex_query: prompt,
-        orchestration_steps: stepCount
+        complex_query: prompt
       };
 
       const res = await api.post('/mpde/process', payload);
@@ -62,25 +61,6 @@ export default function ClusterPage() {
             />
           </div>
 
-          <div className={styles.panelSection}>
-            <label className={styles.label}>Execution Depth (Steps: {stepCount})</label>
-            <div className={styles.sliderWrap}>
-              <input 
-                type="range" 
-                min="1" max="10" 
-                value={stepCount} 
-                onChange={(e) => setStepCount(parseInt(e.target.value))}
-                disabled={loading}
-                className={styles.range}
-              />
-              <div className={styles.sliderMarks}>
-                <span>1</span>
-                <span>5</span>
-                <span>10</span>
-              </div>
-            </div>
-            <p className={styles.hint}>Higher depth consumes exponentially more tokens via the MPDE multiplier matrix.</p>
-          </div>
 
           <div className={styles.actionRow}>
             <Button 
