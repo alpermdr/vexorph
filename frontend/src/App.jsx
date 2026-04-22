@@ -13,6 +13,8 @@ import SettingsPage from './pages/SettingsPage';
 import ClusterPage from './pages/ClusterPage';
 import TeamPage from './pages/TeamPage';
 import PurchasePage from './pages/PurchasePage';
+import UsagePage from './pages/UsagePage';
+import KVKKPage from './pages/KVKKPage';
 
 export default function App() {
   const { isAuthenticated } = useAuth();
@@ -26,6 +28,7 @@ export default function App() {
           path="/login" 
           element={isAuthenticated ? <Navigate to="/dashboard/chat" replace /> : <LoginPage />} 
         />
+        <Route path="/kvkk" element={<KVKKPage />} />
 
         {/* Protected Dashboard Routes */}
         <Route path="/dashboard" element={<AppShell />}>
@@ -35,6 +38,7 @@ export default function App() {
           <Route path="team" element={<TeamPage />} />
           <Route path="purchase" element={<PurchasePage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="usage" element={<UsagePage />} />
         </Route>
 
         {/* Fallback */}

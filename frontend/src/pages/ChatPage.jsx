@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import MarkdownRenderer from '../components/ui/MarkdownRenderer';
-import StatusChip from '../components/ui/StatusChip';
 import styles from './ChatPage.module.css';
 
 const DEFAULT_SYSTEM_PROMPT = "You are a helpful AI assistant orchestrated by Vexorph.";
@@ -90,7 +89,6 @@ export default function ChatPage() {
       <header className={styles.header}>
         <div className={styles.headerLeft}>
           <h1 className={styles.title}>Orchestrator Terminal</h1>
-          <StatusChip label="NODE ACTIVE" status="online" />
         </div>
         
         <div className={styles.headerRight}>

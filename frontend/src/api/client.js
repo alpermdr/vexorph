@@ -9,8 +9,11 @@ const api = axios.create({
 // Attach user key to every request that needs it
 api.interceptors.request.use((config) => {
   const key = localStorage.getItem('vexorph_key');
-  if (key && config.data && typeof config.data === 'object' && !config.data.key) {
-    config.data = { ...config.data, key };
+  if (key && (config.method === 'post' || config.method === 'put')) {
+    config.data = config.data || {};
+    if (typeof config.data === 'object' && !config.data.key) {
+      config.data = { ...config.data, key };
+    }
   }
   return config;
 });

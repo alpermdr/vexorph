@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import api from '../api/client';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
@@ -14,7 +13,6 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
-  const { theme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -52,7 +50,7 @@ export default function LoginPage() {
       <div className={styles.container}>
         <div className={styles.logoWrap}>
           <img
-            src={theme === 'dark' ? logoIcon : logoIconBlack}
+            src={logoIcon}
             alt="VEXORPH Logo"
             style={{ width: 40, height: 40, cursor: 'pointer' }}
             onClick={() => navigate('/')}
@@ -79,9 +77,6 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <div className={styles.footer}>
-          <p>Don't have a system key? <a href="#">Contact Admin</a></p>
-        </div>
       </div>
     </div>
   );

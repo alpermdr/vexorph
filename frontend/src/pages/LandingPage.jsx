@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
 import api from '../api/client';
 import logoIcon from '../assets/logo_icon.png';
 import logoIconBlack from '../assets/logo_icon_black.png';
@@ -75,7 +74,7 @@ const TRANSLATIONS = {
       }
     },
     footer: {
-      copy: '© 2024 VEXORPH. Built for production scale orchestration.'
+      copy: '© 2026 VEXORPH. Built for production scale orchestration.'
     }
   },
   tr: {
@@ -146,7 +145,7 @@ const TRANSLATIONS = {
       }
     },
     footer: {
-      copy: '© 2024 VEXORPH. Üretim ölçeğinde akıllı orkestrasyon sistemi.'
+      copy: '© 2026 VEXORPH. Üretim ölçeğinde akıllı orkestrasyon sistemi.'
     }
   }
 };
@@ -213,7 +212,6 @@ const MODELS = [
 export default function LandingPage() {
   const navigate = useNavigate();
   const heroRef = useRef(null);
-  const { theme, toggleTheme } = useTheme();
 
   const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
   const [purchasedKey, setPurchasedKey] = useState('');
@@ -300,7 +298,7 @@ export default function LandingPage() {
       <nav className={styles.nav}>
         <div className={styles.navInner}>
           <div className={styles.brand}>
-            <img src={theme === 'dark' ? logoIcon : logoIconBlack} alt="VEXORPH Logo" style={{ height: 24 }} />
+            <img src={logoIcon} alt="VEXORPH Logo" style={{ height: 24 }} />
             VEXORPH
           </div>
           <div className={styles.navLinks}>
@@ -315,14 +313,6 @@ export default function LandingPage() {
             >
               <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>language</span>
               {lang.toUpperCase()}
-            </button>
-            <button
-              onClick={toggleTheme}
-              style={{ background: 'transparent', border: 'none', color: 'var(--color-on-surface)', cursor: 'pointer', display: 'flex' }}
-            >
-              <span className="material-symbols-outlined">
-                {theme === 'light' ? 'dark_mode' : 'light_mode'}
-              </span>
             </button>
             <button className={styles.loginBtn} onClick={() => navigate('/login')}>
               {t('nav.login')}
@@ -491,7 +481,7 @@ export default function LandingPage() {
         <div className={styles.flowDiagram}>
           <div className={styles.flowNode}>
             <img
-              src={theme === 'dark' ? logoIcon : logoIconBlack}
+              src={logoIcon}
               alt="Vexorph"
               style={{ width: 32, height: 32, marginBottom: 12, objectFit: 'contain' }}
             />
@@ -698,10 +688,18 @@ export default function LandingPage() {
       {/* ── Footer ── */}
       <footer className={styles.footer}>
         <div className={styles.footerBrand}>
-          <img src={theme === 'dark' ? logoIcon : logoIconBlack} alt="VEXORPH Logo" style={{ height: 20 }} />
+          <img src={logoIcon} alt="VEXORPH Logo" style={{ height: 20 }} />
           <span>VEXORPH</span>
         </div>
-        <p className={styles.footerCopy}>{t('footer.copy')}</p>
+        <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+          <p className={styles.footerCopy}>{t('footer.copy')}</p>
+          <button 
+            onClick={() => navigate('/kvkk')} 
+            style={{ background: 'none', border: 'none', color: 'var(--color-text-dim)', fontSize: '12px', cursor: 'pointer', textDecoration: 'underline' }}
+          >
+            KVKK Aydınlatma Metni
+          </button>
+        </div>
       </footer>
     </div>
   );
