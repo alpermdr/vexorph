@@ -1,0 +1,6 @@
+2026-08-06 20:59:17,400 | ERROR    | dpe | llm_manager.py:269 | LLM failed: gemini/gemini-2.5-flash-lite — MODEL_NOT_FOUND
+2026-08-06 20:59:21,180 | ERROR    | dpe | llm_manager.py:269 | LLM failed: gemini/gemini-2.5-flash — MODEL_NOT_FOUND
+2026-08-06 21:02:13,292 | ERROR    | dpe | llm_manager.py:269 | LLM failed: gemini/gemini-2.5-flash-lite — MODEL_NOT_FOUND
+2026-08-06 21:02:35,672 | ERROR    | dpe | llm_manager.py:269 | LLM failed: gemini/gemini-2.5-flash — MODEL_NOT_FOUND
+2026-08-06 21:02:46,075 | ERROR    | dpe | llm_manager.py:269 | LLM failed: gemini/gemini-2.5-flash — MODEL_NOT_FOUND
+2026-08-06 21:03:22,094 | ERROR    | dpe | llm_manager.py:269 | LLM failed: anthropic/claude-sonnet-5 — TIMEOUT
