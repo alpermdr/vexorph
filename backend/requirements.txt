@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+litellm
+python-dotenv
+pydantic
+aiohttp
+cachetools
+tenacity
+redis>=5.0.0
+rank_bm25>=0.2.2
+gunicorn
+passlib[bcrypt]
+bcrypt
+tiktoken
+sqlmodel
+email-validator
+
