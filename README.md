@@ -5,9 +5,9 @@
 ### Intelligent LLM Orchestration Platform
 
 **Birden fazla yapay zeka sağlayıcısını tek bir arayüzden yönetin.
-Akıllı yönlendirme ile maliyetlerinizi %60'a kadar düşürün.**
+Akıllı yönlendirme ile model maliyetlerinizi azaltmanıza yardımcı olun.**
 
-[![License](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](backend/)
 [![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)](frontend/)
@@ -98,7 +98,7 @@ Vexorph mimarisi, DPE süreçlerini güvence altına almak için opsiyonel bir g
 
 ## 💰 Desteklenen Modeller ve Maliyet Analizi
 
-Vexorph, **Akıllı Model Yönlendirme (Smart Routing)** sayesinde her görev için fiyat/performans açısından en uygun modeli seçer. Aşağıdaki tabloda sistemin kullandığı bazı ana modellerin güncel API maliyetleri yer almaktadır:
+Vexorph, **Akıllı Model Yönlendirme (Smart Routing)** sayesinde her görev için fiyat/performans açısından en uygun modeli seçer. Aşağıdaki tablo, sistemde tanımlı bazı modellerin **örnek** API fiyatlarını gösterir; fiyatlar sağlayıcılara göre değişebilir, güncel değerler için sağlayıcı dokümanlarına bakın.
 
 ### Google (Gemini / Gemma) Ailesi
 | Model | Input (1M Token) | Output (1M Token) | Context Window |
@@ -137,8 +137,8 @@ Vexorph, **Akıllı Model Yönlendirme (Smart Routing)** sayesinde her görev i�
 ### 1. Projeyi klonlayın
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/vexorph.git
-cd vexorph/vexorph_v1
+git clone https://github.com/alpermdr/vexorph.git
+cd vexorph
 ```
 
 ### 2. Ortam değişkenlerini yapılandırın
@@ -147,7 +147,7 @@ cd vexorph/vexorph_v1
 cp backend/.env.example backend/.env
 ```
 
-`backend/.env` dosyasını açıp API anahtarlarınızı girin:
+API anahtarlarını sohbete, Issue'ya veya commit'e yazmayın. `backend/.env` git tarafından yoksayılır; anahtarları buraya yerel olarak girebilir ya da uygulama açıldıktan sonra `ADMIN_TOKEN` ile Ayarlar ekranından ekleyebilirsiniz:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -172,6 +172,14 @@ docker-compose up -d --build
 http://localhost
 ```
 
+> Varsayılan kurulum yalnızca yerel kullanım içindir. İnternet'e açmadan önce `ADMIN_TOKEN` ve `CORS_ORIGINS` ayarlayın, TLS sonlandırmasını Nginx/traefik gibi bir katmanda yapın ve `SECURITY.md` dosyasındaki kontrol listesini uygulayın.
+
+### Yayın öncesi güvenlik kontrolü
+
+- `backend/.env` dosyasını asla commit etmeyin; `.env.example` şablonunu kullanın.
+- Depoda daha önce API anahtarı veya kullanıcı veritabanı (`backend/datas/users.sqlite3*`) commit edildiyse **anahtarları döndürün** ve git geçmişini temizleyin (`git filter-repo` + `git reflog expire --expire=now --all && git gc --prune=now --aggressive`).
+- `backend/datas/`, `backend/logs/` ve çalışma zamanında oluşan dosyalar `.gitignore` tarafından dışlanır.
+
 ---
 
 ## 🔧 Geliştirme Ortamı
@@ -181,7 +189,7 @@ Frontend'i geliştirme modunda çalıştırmak için:
 ```bash
 # Frontend
 cd frontend
-npm install
+npm ci
 npm run dev
 
 # Backend (ayrı bir terminalde)
@@ -189,7 +197,7 @@ cd backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8000 --env-file .env
 ```
 
 ---
@@ -197,7 +205,7 @@ uvicorn app.main:app --reload --port 8000
 ## 📁 Proje Yapısı
 
 ```
-vexorph_v1/
+vexorph/
 ├── backend/
 │   ├── app/
 │   │   ├── api/v1/          # REST API endpointleri
@@ -225,11 +233,17 @@ vexorph_v1/
 └── README.md
 ```
 
+## 📚 Dokümantasyon
+
+- [API Dokümantasyonu](docs/API_DOCUMENTATION.md) — güncel endpointler, SSE akışı, auth ve rate limit.
+- [Güvenlik Politikası](SECURITY.md) — yayın öncesi kontrol listesi ve bildirim süreci.
+- `docs/README_*.txt`, `docs/ANALYSIS.md`, `docs/PRODUCT_OVERVIEW.md` — eski DPE API döneminden arşiv metinler; güncel kurulum için README ve API dokümantasyonunu esas alın.
+
 ## 📄 Lisans
 
-Tüm hakları saklıdır (All Rights Reserved). 
+Bu proje **MIT Lisansı** altında yayınlanır. Kaynak kodunu kullanabilir, değiştirebilir, dağıtabilir ve ticari amaçlarla kullanabilirsiniz; telif hakkı ve lisans bildiriminin korunması yeterlidir.
 
-Bu proje, kaynak kodları, dokümantasyonu ve ilgili tüm dosyalar da dahil olmak üzere, telif hakkı sahibinin önceden yazılı izni olmaksızın kopyalanamaz, çoğaltılamaz, dağıtılamaz, değiştirilemez veya ticari/kişisel amaçlarla kullanılamaz. Kodların Github üzerinde herkese açık (public) olarak yayınlanmış olması, kullanım veya dağıtım hakkı vermez. Daha fazla bilgi için [LICENSE](LICENSE) dosyasına bakın.
+Copyright (c) 2026 alpermdr. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
 
 ---
 
