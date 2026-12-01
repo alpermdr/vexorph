@@ -1,256 +1,194 @@
 <div align="center">
 
-# 🔷 VEXORPH
+<img src="frontend/public/logo.png" alt="Vexorph" width="96" />
 
-### Intelligent LLM Orchestration Platform
+# VEXORPH
 
-**Birden fazla yapay zeka sağlayıcısını tek bir arayüzden yönetin.
-Akıllı yönlendirme ile model maliyetlerinizi azaltmanıza yardımcı olun.**
+**A self-hosted, multi-model chat and orchestration UI that runs on your own API keys.**
 
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Use Claude, Gemini, GPT, DeepSeek and Llama (via Groq) from one screen, and let a router pick a suitable model for each question.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](backend/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](backend/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](frontend/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](backend/)
-[![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)](frontend/)
+
+[Quick start](#-quick-start) · [Features](#-features) · [How it works](#-how-it-works) · [Configuration](#-configuration) · [API](docs/API_DOCUMENTATION.md)
 
 </div>
 
 ---
 
-## 🚀 Özellikler
+## What is Vexorph?
 
-| Özellik | Açıklama |
-|---------|----------|
-| **🔀 Akıllı Model Yönlendirme** | Görev karmaşıklığına göre en uygun LLM modelini (Claude, Gemini, GPT, DeepSeek, Groq) otomatik seçer. |
-| **⚡ Semantik Önbellek** | Benzer sorulara anında yanıt vererek API maliyetlerini ve gecikmeyi düşürür. |
-| **🧩 Çoklu Model Cluster (MPDE)** | Karmaşık görevleri Parser → Agent → Presenter şeklinde uzman modellere böler. |
-| **👥 Otonom Ekip İş Birliği** | Planlayıcı, Kodlayıcı ve İncelemeci yapay zeka ajanlarını sıralı boru hattında çalıştırır. |
-| **🔑 API Key Yönetimi** | Tüm sağlayıcı anahtarlarınızı web arayüzünden güvenle yapılandırın. |
-| **🐳 Tek Komut Kurulum** | `docker-compose up -d --build` ile tüm sistemi ayağa kaldırın. |
+Vexorph brings several LLM providers together in a single interface. When a question arrives, a small, fast **router model** analyzes it, improves the prompt and picks a suitable model. You can also choose the model yourself.
 
----
+The application itself (UI, backend, chat history) runs on your machine or server. **The AI models are called through the providers' APIs**, so your prompts are sent to the provider you choose, using your own API keys. Local model support (for example Ollama) is not available yet.
 
-## 🏗️ Mimari ve Orkestrasyon (LLM Orchestration)
+## ✨ Features
 
-Vexorph, LLM'leri yönetmek ve karmaşık görevlerden en yüksek verimi almak için gelişmiş orkestrasyon yöntemleri kullanır.
+| | Feature | What it does |
+|---|---|---|
+| 🔀 | **Smart routing** | A router model picks a model based on the type and complexity of the query and improves the prompt. If the router fails, local heuristics take over. |
+| 🎚️ | **Cost / quality control** | Three modes in the UI (fast and economical, balanced, quality) change the routing preference. |
+| 🛟 | **Fallback models** | If a model errors out or hits a rate limit, the next available model is tried. |
+| 💬 | **Live streaming (SSE)** | Responses stream in as they are generated. Chats are saved per session ID. |
+| 🧩 | **Cluster (MPDE)** | Splits a large goal into steps, runs each step with its own agent and merges the results into one output. |
+| 👥 | **Team mode** | Runs agents such as Planner → Builder → Reviewer sequentially or in parallel. |
+| ⚡ | **Caching** | Identical queries are cached in memory; Cluster uses a BM25-based similar-request cache backed by Redis. |
+| 🔑 | **Key management** | Add provider keys through `.env` or from the Settings page (with an admin token). |
+| 🌍 | **Turkish / English UI, light and dark theme** | |
 
-### 1. Dynamic Prompt Engineer (DPE) - Akıllı Yönlendirme
-Kullanıcının sorgusu sisteme ulaştığında, öncelikle **Router LLM** devreye girer. Router LLM iki ana işlem yapar:
-- **Thinking best LLM for query:** Sorgunun karmaşıklığına ve yapısına en uygun LLM'i (Claude, Gemini, GPT vb.) seçer.
-- **Editing query for best output:** Seçilen modele en iyi sonucu verdirecek şekilde kullanıcı sorgusunu optimize eder.
-Optimize edilen sorgu API üzerinden seçilen modele iletilir ve çıktı kullanıcıya sunulur.
-
-```mermaid
-graph LR
-    Q((QUERY)) --> R[Router LLM]
-    R --> T[Thinking best LLM<br/>for query]
-    R --> E[Editing query<br/>for best output]
-    T -.-> OQ
-    E -.-> OQ
-    OQ(Optimized Query) --> API{API Gateway}
-    API --> L1[LLM 1]
-    API --> L2[LLM 2]
-    API --> L3[LLM 3]
-    L1 -.-> OUT((Output))
-    L2 -.-> OUT
-    L3 -.-> OUT
-```
-
-### 2. Multi Dynamic Prompt Engineering (MPDE) - Cluster Modu
-MPDE, büyük ve parçalı görevleri tek seferde çözmek için tasarlanmış paralel işleme mimarisidir. 
-İlk sorgu (First query) alındığında önce **Semantic Cache** (Önbellek) kontrolünden geçer. Ardından **Parsing LLM** (Ayrıştırıcı LLM) sorguyu mantıksal alt adımlara böler. Bu alt adımların her biri, paralel olarak ayrı **DPE (Dynamic Prompt Engineer)** süreçlerine aktarılır. Her DPE kendi görevini tamamladıktan sonra sonuçlar **Presentation LLM** (Sunum LLM'i) tarafından birleştirilir ve akıcı, tek parça bir nihai çıktı (Output) oluşturulur.
+## 🧠 How it works
 
 ```mermaid
-graph LR
-    FQ((First Query)) --> C[(Semantic Cache)]
-    FQ --> P[Parsing LLM]
-    C -.-> P
-    P --> API{API Gateway}
-    API --> DPE1[DPE 1]
-    API --> DPE2[DPE 2]
-    API --> DPE3[DPE 3]
-    API --> DPEN[DPE ...]
-    DPE1 --> PRES[Presentation LLM]
-    DPE2 --> PRES
-    DPE3 --> PRES
-    DPEN --> PRES
-    PRES --> OUT((Output))
+flowchart LR
+    U([User]) --> UI[React UI]
+    UI -->|/api| B[FastAPI backend]
+    B --> C{Cache}
+    C -- hit --> UI
+    C -- miss --> R[Router model]
+    R -->|model + improved prompt| L[litellm]
+    L --> P1[Anthropic]
+    L --> P2[Google Gemini]
+    L --> P3[OpenAI]
+    L --> P4[DeepSeek / Groq]
+    P1 & P2 & P3 & P4 -->|response| UI
+    B <--> DB[(SQLite)]
+    B <--> RD[(Redis)]
 ```
 
-### 3. Güvenlik Katmanı (Opsiyonel / İleriye Dönük)
-Vexorph mimarisi, DPE süreçlerini güvence altına almak için opsiyonel bir güvenlik katmanı eklenebilecek şekilde tasarlanmıştır.
-- **Logs:** Sistemin logları (İlk sorgular, DPE çıktıları, kayıp çıktılar vb.) toplanır.
-- **Security Expert:** Bu loglar "Security LLM" veya bir "Security Expert" tarafından analiz edilir.
-- **Cyber Security Report:** Analiz sonucunda potansiyel güvenlik açıkları veya prompt injection saldırılarına karşı rapor üretilir.
+**Chat:** the router picks a model and improves the prompt, then the selected model answers. On errors, the fallback chain is used.
 
----
+**Cluster:** goal → a parsing model splits it into steps → an agent runs each step → a presentation model merges the results.
 
-## 📦 Teknoloji Yığını
+**Team:** tasks are processed sequentially or in parallel by the roles you define (for example Planner, Builder, Reviewer); each agent sees previous outputs as context.
 
-| Katman | Teknolojiler |
-|--------|-------------|
-| **Frontend** | React 18, Vite, CSS Modules, Material Symbols |
-| **Backend** | Python 3.11, FastAPI, SQLModel, litellm |
-| **Veritabanı** | SQLite (chat geçmişi), Redis (semantik önbellek) |
-| **Altyapı** | Docker, Docker Compose, Nginx |
-| **Desteklenen Modeller** | OpenAI (GPT-4o, o3), Anthropic (Claude 4/5), Google (Gemini 3.5/3.6), DeepSeek, Groq |
+## 🚀 Quick start
 
----
-
-## 💰 Desteklenen Modeller ve Maliyet Analizi
-
-Vexorph, **Akıllı Model Yönlendirme (Smart Routing)** sayesinde her görev için fiyat/performans açısından en uygun modeli seçer. Aşağıdaki tablo, sistemde tanımlı bazı modellerin **örnek** API fiyatlarını gösterir; fiyatlar sağlayıcılara göre değişebilir, güncel değerler için sağlayıcı dokümanlarına bakın.
-
-### Google (Gemini / Gemma) Ailesi
-| Model | Input (1M Token) | Output (1M Token) | Context Window |
-|-------|------------------|-------------------|----------------|
-| **Gemini 3 Pro Preview** | $2.00 | $12.00 | 1.0M |
-| **Gemini 2.5 Pro** | $1.00 | $10.00 | 1.0M |
-| **Gemini 2.5 Flash** | $0.30 | $2.50 | 1.0M |
-| **Gemini 2.0 Flash** | $0.10 | $0.40 | 1.0M |
-| **Gemini 2.0 Flash Lite** | $0.07 | $0.30 | 1.0M |
-| **Gemma 4 31B Instruct** | $0.14 | $0.40 | 262K |
-| **Gemma 3 27B** | $0.08 | $0.16 | 128K |
-| **Gemma 3 12B** | $0.04 | $0.09 | 128K |
-| **Gemma 2 9B** | $0.03 | $0.08 | 8K |
-
-### Anthropic (Claude) Ailesi
-| Model | Input (1M Token) | Output (1M Token) | Context Window |
-|-------|------------------|-------------------|----------------|
-| **Claude Opus 4.6** | $5.00 | $25.00 | 1.0M |
-| **Claude Opus 4.5** | $5.00 | $25.00 | 200K |
-| **Claude Sonnet 4.6** | $3.00 | $15.00 | 1.0M |
-| **Claude Sonnet 4.5** | $3.00 | $15.00 | 200K |
-| **Claude Haiku 4.5** | $1.00 | $5.00 | 200K |
-| **Claude 3.5 Sonnet** | $3.00 | $15.00 | 200K |
-| **Claude 3.5 Haiku** | $0.80 | $4.00 | 200K |
-| **Claude 3 Haiku** | $0.25 | $1.25 | 200K |
-
----
-
-## ⚡ Hızlı Başlangıç
-
-### Gereksinimler
-
-- [Docker](https://docs.docker.com/get-docker/) ve [Docker Compose](https://docs.docker.com/compose/install/)
-- En az bir LLM API anahtarı (Gemini, OpenAI, Anthropic, vb.)
-
-### 1. Projeyi klonlayın
+**Requirements:** [Docker](https://docs.docker.com/get-docker/) with Docker Compose, and at least one provider API key. You can get a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
+# 1. Clone
 git clone https://github.com/alpermdr/vexorph.git
 cd vexorph
-```
 
-### 2. Ortam değişkenlerini yapılandırın
-
-```bash
+# 2. Create your configuration
 cp backend/.env.example backend/.env
+#    open backend/.env and fill in at least one *_API_KEY
+
+# 3. Start
+docker compose up -d --build
 ```
 
-API anahtarlarını sohbete, Issue'ya veya commit'e yazmayın. `backend/.env` git tarafından yoksayılır; anahtarları buraya yerel olarak girebilir ya da uygulama açıldıktan sonra `ADMIN_TOKEN` ile Ayarlar ekranından ekleyebilirsiniz:
+Then open **http://localhost** in your browser.
 
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-ANTHROPIC_API_KEY=your_anthropic_api_key_here
-OPENAI_API_KEY=your_openai_api_key_here
-# İsteğe bağlı:
-DEEPSEEK_API_KEY=
-GROQ_API_KEY=
-```
+> **Note:** The default setup is meant for local use. In Docker, requests reach the backend through Nginx, so to save keys from the Settings page define `ADMIN_TOKEN` in `.env` and enter the same value in the "Admin Token" field on the Settings page. The simplest option is to put your keys directly in `.env`.
 
-> **Not:** En az bir API anahtarı gereklidir. Gemini API anahtarı ücretsiz olarak [Google AI Studio](https://aistudio.google.com/apikey) üzerinden alınabilir.
-
-### 3. Sistemi başlatın
+### Development setup
 
 ```bash
-docker-compose up -d --build
-```
+# Backend
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000 --env-file .env
 
-### 4. Tarayıcıda açın
-
-```
-http://localhost
-```
-
-> Varsayılan kurulum yalnızca yerel kullanım içindir. İnternet'e açmadan önce `ADMIN_TOKEN` ve `CORS_ORIGINS` ayarlayın, TLS sonlandırmasını Nginx/traefik gibi bir katmanda yapın ve `SECURITY.md` dosyasındaki kontrol listesini uygulayın.
-
-### Yayın öncesi güvenlik kontrolü
-
-- `backend/.env` dosyasını asla commit etmeyin; `.env.example` şablonunu kullanın.
-- Depoda daha önce API anahtarı veya kullanıcı veritabanı (`backend/datas/users.sqlite3*`) commit edildiyse **anahtarları döndürün** ve git geçmişini temizleyin (`git filter-repo` + `git reflog expire --expire=now --all && git gc --prune=now --aggressive`).
-- `backend/datas/`, `backend/logs/` ve çalışma zamanında oluşan dosyalar `.gitignore` tarafından dışlanır.
-
----
-
-## 🔧 Geliştirme Ortamı
-
-Frontend'i geliştirme modunda çalıştırmak için:
-
-```bash
-# Frontend
+# Frontend (separate terminal)
 cd frontend
 npm ci
-npm run dev
-
-# Backend (ayrı bir terminalde)
-cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000 --env-file .env
+npm run dev        # http://localhost:5173
 ```
 
----
+Tests: `cd backend && python3 -m pytest` · Frontend: `npm run lint && npm run build`
 
-## 📁 Proje Yapısı
+## ⚙️ Configuration
+
+All settings use environment variables. Template: [`backend/.env.example`](backend/.env.example).
+
+| Variable | Default | Description |
+|---|---|---|
+| `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY` | – | Provider keys; at least one is required. |
+| `ADMIN_TOKEN` | empty | Required to save keys from the Settings page. If empty, only loopback clients are accepted. |
+| `CORS_ORIGINS` | local addresses | Allowed frontend origins (comma-separated). Use your own domain in production. |
+| `RATE_LIMIT_PER_MINUTE` | `30` | Per-IP request limit per minute; `0` disables it. |
+| `ROUTER_MODEL` | `gemini/gemini-3.5-flash-lite` | The model that performs routing. |
+| `LLM_TIMEOUT` | `25` | Model call timeout (seconds). |
+| `MAX_RETRIES` / `RETRY_TOTAL_TIMEOUT` | `3` / `10` | Number of retries and the total wait limit (seconds). |
+| `CACHE_ENABLED` | `true` | Enables or disables caching. |
+| `MPDE_MAX_STEPS` / `MPDE_PARALLELISM` / `MPDE_FORCE_SEQUENTIAL` | `8` / `3` / `true` | Cluster step limit, parallelism and sequential execution. |
+| `WEB_CONCURRENCY` | `1` | Gunicorn worker count. `1` is recommended because settings and caches are kept per worker. |
+| `MODEL_OVERRIDES_JSON` | empty | Extends or overrides the model list and prices with JSON. |
+
+## 🤖 Supported models
+
+The list is defined in [`backend/config.py`](backend/config.py). Prices there are examples; check the provider for current values.
+
+| Provider | Models |
+|---|---|
+| **Anthropic** | Claude Haiku 4.5, Sonnet 4.5 / 4.6 / 5, Opus 4.7 / 4.8 / 5 |
+| **Google** | Gemini 3.5 Flash Lite, 3.5 Flash, 3.6 Flash |
+| **OpenAI** | GPT-4o, GPT-4o Mini |
+| **DeepSeek** | DeepSeek-V3 (chat), DeepSeek-R1 (reasoner) |
+| **Meta (via Groq)** | Llama 3.3 70B, Llama 3.1 405B |
+
+To add a model, use `MODEL_OVERRIDES_JSON` or edit `config.py`.
+
+## 🔌 API
+
+Main endpoints (under `/api`): `POST /query` (supports SSE streaming), `POST /cluster/run`, `POST /team/run`, `GET /models`, `GET|POST /settings`, `GET /stats`, and `/chats` (chat CRUD). Health check: `GET /health`.
+
+```bash
+curl -X POST http://localhost/api/query \
+  -H 'Content-Type: application/json' \
+  -d '{"message": "Write a simple REST API example in Python", "cost_preference": 30}'
+```
+
+Details: [API documentation](docs/API_DOCUMENTATION.md).
+
+## 📁 Project structure
 
 ```
 vexorph/
 ├── backend/
-│   ├── app/
-│   │   ├── api/v1/          # REST API endpointleri
-│   │   ├── core/            # Güvenlik, yardımcı modüller
-│   │   ├── db/              # SQLModel veritabanı modelleri
-│   │   └── schemas/         # Pydantic şemaları
-│   ├── config.py            # Model yapılandırması
-│   ├── router.py            # Akıllı model yönlendirici
-│   ├── llm_manager.py       # LLM çağrı yöneticisi
-│   ├── semantic_cache.py    # Semantik önbellek motoru
-│   ├── cluster_orchestrator.py  # MPDE orkestratör
-│   ├── team_orchestrator.py     # Ekip orkestratör
-│   ├── .env.example         # Ortam değişkenleri şablonu
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # React bileşenleri
-│   │   ├── pages/           # Sayfa bileşenleri
-│   │   ├── context/         # React Context (dil, tema)
-│   │   └── api/             # API istemcisi
-│   ├── public/              # Statik dosyalar (logo, favicon)
-│   └── index.html
-├── docker-compose.yml
-├── LICENSE
-└── README.md
+│   ├── app/                    # FastAPI app (API, DB models, schemas)
+│   ├── router.py               # Routing with a router model
+│   ├── llm_manager.py          # Model calls, fallback chain, streaming
+│   ├── prompt_analyzer.py      # Local query analysis (fallback if the router fails)
+│   ├── cluster_orchestrator.py # Cluster (MPDE)
+│   ├── team_orchestrator.py    # Team mode
+│   ├── semantic_cache.py       # Redis / in-memory BM25 cache
+│   ├── config.py               # Model list and settings
+│   └── tests/                  # pytest tests
+├── frontend/                   # React 19 + Vite UI
+├── docs/                       # API docs and older notes
+└── docker-compose.yml
 ```
 
-## 📚 Dokümantasyon
+## 🔒 Security
 
-- [API Dokümantasyonu](docs/API_DOCUMENTATION.md) — güncel endpointler, SSE akışı, auth ve rate limit.
-- [Güvenlik Politikası](SECURITY.md) — yayın öncesi kontrol listesi ve bildirim süreci.
-- `docs/README_*.txt`, `docs/ANALYSIS.md`, `docs/PRODUCT_OVERVIEW.md` — eski DPE API döneminden arşiv metinler; güncel kurulum için README ve API dokümantasyonunu esas alın.
+- Never commit your keys; `backend/.env` must stay local.
+- Before exposing the server, set `ADMIN_TOKEN` and `CORS_ORIGINS` and terminate TLS with a reverse proxy. Details: [SECURITY.md](SECURITY.md).
+- Chats are separated by a session ID generated in the browser. This is not user accounts or password protection. For a public, multi-user service you need to add authentication.
 
-## 📄 Lisans
+## 🗺️ Status and roadmap
 
-Bu proje **MIT Lisansı** altında yayınlanır. Kaynak kodunu kullanabilir, değiştirebilir, dağıtabilir ve ticari amaçlarla kullanabilirsiniz; telif hakkı ve lisans bildiriminin korunması yeterlidir.
+Vexorph is an early, actively developed project.
 
-Copyright (c) 2026 alpermdr. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+- [x] Smart routing, fallback chain, SSE streaming
+- [x] Cluster and Team modes
+- [x] Docker setup, CI, tests
+- [ ] Local model support (Ollama)
+- [ ] User accounts and authentication
+- [ ] Benchmarks measuring the cost and quality impact of routing
 
----
+Open an [issue](https://github.com/alpermdr/vexorph/issues) for ideas and bugs.
 
-<div align="center">
+## 🤝 Contributing
 
-**VEXORPH** ile yapay zeka maliyetlerinizi optimize edin. 🔷
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first and open an issue before large changes. Report security issues through the process in [SECURITY.md](SECURITY.md) instead of a public issue.
 
-[Başlayın](#-hızlı-başlangıç) · [Sorun Bildirin](../../issues) · [Katkıda Bulunun](#-katkıda-bulunma)
+## 📄 License
 
-</div>
+[MIT](LICENSE) © 2026 alpermdr
