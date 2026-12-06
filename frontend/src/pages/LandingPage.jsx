@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import styles from './LandingPage.module.css';
 
 const MODELS = [
-  'OpenAI GPT-4o',
-  'Claude 4.6',
-  'Gemini 2.5 Pro',
-  'DeepSeek',
-  'Llama 3.3',
+  'OpenAI GPT-6.2',
+  'Claude 5.5',
+  'Gemini 4',
+  'DeepSeek V4',
+  'Qwen 3.8',
   'Gemini Flash',
 ];
 
@@ -102,7 +102,7 @@ const FLOW_STEPS = [
     icon: 'alt_route',
     title: 'Akıllı Heuristic Router',
     badge: 'Orkestrasyon Motoru',
-    desc: 'Cache miss durumunda görevin zorluğu hesaplanır. Basit sorularda Flash modeller, derin mantıkta GPT-4o/Claude seçilir.',
+    desc: 'Cache miss durumunda görevin zorluğu hesaplanır. Basit sorularda Flash modeller, derin mantıkta GPT-6.2/Claude seçilir.',
     metrics: ['Karar Süresi: ~5ms', 'Model Seçimi: Dynamic', 'Maliyet Optim: Max'],
     tags: ['Smart Routing', 'Cost Optimization']
   },

@@ -6,7 +6,7 @@
 
 **A self-hosted, multi-model chat and orchestration UI that runs on your own API keys.**
 
-Use Claude, Gemini, GPT, DeepSeek and Llama (via Groq) from one screen, and let a router pick a suitable model for each question.
+Use Claude, Gemini, GPT, DeepSeek, Qwen and Muse (via Groq) from one screen, and let a router pick a suitable model for each question.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](backend/)
@@ -127,11 +127,11 @@ The list is defined in [`backend/config.py`](backend/config.py). Prices there ar
 
 | Provider | Models |
 |---|---|
-| **Anthropic** | Claude Haiku 4.5, Sonnet 4.5 / 4.6 / 5, Opus 4.7 / 4.8 / 5 |
-| **Google** | Gemini 3.5 Flash Lite, 3.5 Flash, 3.6 Flash |
-| **OpenAI** | GPT-4o, GPT-4o Mini |
-| **DeepSeek** | DeepSeek-V3 (chat), DeepSeek-R1 (reasoner) |
-| **Meta (via Groq)** | Llama 3.3 70B, Llama 3.1 405B |
+| **Anthropic** | Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 |
+| **Google** | Gemini 3.5 Flash Lite, 3.8 Flash, 4 Neon |
+| **OpenAI** | GPT-6 Luna, GPT-6.2 Sol |
+| **DeepSeek** | DeepSeek V4.1 Flash, DeepSeek V4 Pro |
+| **Meta / Alibaba (via Groq)** | Muse Spark Open, Qwen 3.8 27B |
 
 To add a model, use `MODEL_OVERRIDES_JSON` or edit `config.py`.
 

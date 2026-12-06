@@ -53,7 +53,7 @@ export const TRANSLATIONS = {
 
     // Suggestions Cards
     sugg1Title: 'Akıllı Model Yönlendirmesi',
-    sugg1Desc: 'Görev karmaşıklığına göre en uygun LLM modelini (Claude, GPT-4o, Llama) otomatik seç.',
+    sugg1Desc: 'Görev karmaşıklığına göre en uygun LLM modelini (Claude, GPT-6.2, Qwen) otomatik seç.',
     sugg1Prompt: 'Vexorph akıllı router sisteminin çalışma mantığını ve model seçim kriterlerini detaylı açıkla.',
 
     sugg2Title: 'Semantik Cache & Ön Bellek',
@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
 
     // Suggestions Cards
     sugg1Title: 'Smart Model Routing',
-    sugg1Desc: 'Automatically select the best LLM model (Claude, GPT-4o, Llama) based on task complexity.',
+    sugg1Desc: 'Automatically select the best LLM model (Claude, GPT-6.2, Qwen) based on task complexity.',
     sugg1Prompt: 'Explain in detail the working logic and model selection criteria of Vexorph smart router.',
 
     sugg2Title: 'Semantic Cache & Memory',

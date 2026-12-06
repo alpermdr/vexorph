@@ -8,20 +8,18 @@ import styles from './AppShell.module.css';
 export function getModelOptions(t) {
   return [
     { label: t('autoSelectModel'), value: '', groupKey: 'groupAuto' },
-    { label: 'Claude Sonnet 5', value: 'anthropic/claude-sonnet-5', groupKey: 'groupPowerful' },
-    { label: 'Claude Opus 5', value: 'anthropic/claude-opus-5', groupKey: 'groupPowerful' },
-    { label: 'Claude Sonnet 4.6', value: 'anthropic/claude-sonnet-4-6', groupKey: 'groupPowerful' },
-    { label: 'Claude Opus 4.7', value: 'anthropic/claude-opus-4-7', groupKey: 'groupPowerful' },
-    { label: 'Gemini 3.6 Flash', value: 'gemini/gemini-3.6-flash', groupKey: 'groupPowerful' },
-    { label: 'GPT-4o', value: 'openai/gpt-4o', groupKey: 'groupPowerful' },
-    { label: 'Llama 3.1 405B', value: 'groq/llama-3.1-405b-reasoning', groupKey: 'groupPowerful' },
-    { label: 'DeepSeek Reasoner', value: 'deepseek/deepseek-reasoner', groupKey: 'groupBalanced' },
-    { label: 'DeepSeek Chat', value: 'deepseek/deepseek-chat', groupKey: 'groupBalanced' },
-    { label: 'Claude Haiku 4.5', value: 'anthropic/claude-haiku-4-5-20251001', groupKey: 'groupBalanced' },
-    { label: 'Gemini 3.5 Flash', value: 'gemini/gemini-3.5-flash', groupKey: 'groupFast' },
+    { label: 'Claude Opus 5.5', value: 'anthropic/claude-opus-5-5', groupKey: 'groupPowerful' },
+    { label: 'Claude Sonnet 5.5', value: 'anthropic/claude-sonnet-5-5', groupKey: 'groupPowerful' },
+    { label: 'Gemini 4 Neon', value: 'gemini/gemini-4-neon', groupKey: 'groupPowerful' },
+    { label: 'GPT-6.2 Sol', value: 'openai/gpt-6.2-sol', groupKey: 'groupPowerful' },
+    { label: 'Qwen 3.8 27B', value: 'groq/qwen3.8-27b', groupKey: 'groupPowerful' },
+    { label: 'DeepSeek V4 Pro', value: 'deepseek/deepseek-v4-pro', groupKey: 'groupBalanced' },
+    { label: 'DeepSeek V4.1 Flash', value: 'deepseek/deepseek-flash', groupKey: 'groupBalanced' },
+    { label: 'Claude Haiku 5.5', value: 'anthropic/claude-haiku-5-5', groupKey: 'groupBalanced' },
+    { label: 'Gemini 3.8 Flash', value: 'gemini/gemini-3.8-flash', groupKey: 'groupFast' },
     { label: 'Gemini 3.5 Flash Lite', value: 'gemini/gemini-3.5-flash-lite', groupKey: 'groupFast' },
-    { label: 'GPT-4o Mini', value: 'openai/gpt-4o-mini', groupKey: 'groupFast' },
-    { label: 'Llama 3.3 70B', value: 'groq/llama-3.3-70b-versatile', groupKey: 'groupFast' },
+    { label: 'GPT-6 Luna', value: 'openai/gpt-6-luna', groupKey: 'groupFast' },
+    { label: 'Muse Spark Open', value: 'groq/meta-models/muse-spark-open', groupKey: 'groupFast' },
   ];
 }
 

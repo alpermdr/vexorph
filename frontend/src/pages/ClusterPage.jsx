@@ -6,17 +6,18 @@ import CustomSelect from '../components/ui/CustomSelect';
 
 const MODEL_OPTIONS = [
   { label: 'Otomatik (Router Seçimi)', value: '' },
-  { label: 'Claude Sonnet 5', value: 'anthropic/claude-sonnet-5' },
-  { label: 'Claude Opus 5', value: 'anthropic/claude-opus-5' },
-  { label: 'Claude Sonnet 4.6', value: 'anthropic/claude-sonnet-4-6' },
-  { label: 'Gemini 3.6 Flash', value: 'gemini/gemini-3.6-flash' },
-  { label: 'GPT-4o', value: 'openai/gpt-4o' },
-  { label: 'DeepSeek Reasoner', value: 'deepseek/deepseek-reasoner' },
-  { label: 'DeepSeek Chat', value: 'deepseek/deepseek-chat' },
-  { label: 'Claude Haiku 4.5', value: 'anthropic/claude-haiku-4-5-20251001' },
-  { label: 'Gemini 3.5 Flash', value: 'gemini/gemini-3.5-flash' },
-  { label: 'GPT-4o Mini', value: 'openai/gpt-4o-mini' },
-  { label: 'Llama 3.3 70B', value: 'groq/llama-3.3-70b-versatile' },
+  { label: 'Claude Opus 5.5', value: 'anthropic/claude-opus-5-5' },
+  { label: 'Claude Sonnet 5.5', value: 'anthropic/claude-sonnet-5-5' },
+  { label: 'Gemini 4 Neon', value: 'gemini/gemini-4-neon' },
+  { label: 'GPT-6.2 Sol', value: 'openai/gpt-6.2-sol' },
+  { label: 'Qwen 3.8 27B', value: 'groq/qwen3.8-27b' },
+  { label: 'DeepSeek V4 Pro', value: 'deepseek/deepseek-v4-pro' },
+  { label: 'DeepSeek V4.1 Flash', value: 'deepseek/deepseek-flash' },
+  { label: 'Claude Haiku 5.5', value: 'anthropic/claude-haiku-5-5' },
+  { label: 'Gemini 3.8 Flash', value: 'gemini/gemini-3.8-flash' },
+  { label: 'Gemini 3.5 Flash Lite', value: 'gemini/gemini-3.5-flash-lite' },
+  { label: 'GPT-6 Luna', value: 'openai/gpt-6-luna' },
+  { label: 'Muse Spark Open', value: 'groq/meta-models/muse-spark-open' },
 ];
 
 const fieldStyle = {
