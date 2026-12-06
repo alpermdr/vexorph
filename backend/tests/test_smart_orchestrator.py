@@ -72,4 +72,4 @@ def test_fallback_chain_contains_tier_three():
     )
 
     assert chain[0] == "gemini/gemini-3.5-flash-lite"
-    assert "deepseek/deepseek-reasoner" in chain
+    assert "deepseek/deepseek-v4-pro" in chain

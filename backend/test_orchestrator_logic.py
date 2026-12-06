@@ -62,7 +62,7 @@ async def run_tests():
         ModelTier.TIER_1_ECONOMIC
     )
     assert chain[0] == "gemini/gemini-3.5-flash-lite"
-    assert "deepseek/deepseek-reasoner" in chain
+    assert "deepseek/deepseek-v4-pro" in chain
     print("PASS: fallback zinciri Tier 3 yedeğini içeriyor\n")
 
     print(json.dumps(smart_orchestrator.get_stats(), indent=2))

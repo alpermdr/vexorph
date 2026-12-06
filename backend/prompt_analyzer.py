@@ -169,28 +169,27 @@ class PromptAnalyzer:
         # Cost tiers — Tier 1 / 2 / 3 (direct provider IDs only)
         ULTRA_CHEAP = [
             "gemini/gemini-3.5-flash-lite",
-            "gemini/gemini-3.5-flash",
-            "anthropic/claude-haiku-4-5-20251001",
-            "deepseek/deepseek-chat"
+            "gemini/gemini-3.8-flash",
+            "anthropic/claude-haiku-5-5",
+            "deepseek/deepseek-flash"
         ]
         BUDGET = [
-            "gemini/gemini-3.5-flash",
+            "gemini/gemini-3.8-flash",
             "gemini/gemini-3.5-flash-lite",
-            "anthropic/claude-haiku-4-5-20251001",
-            "openai/gpt-4o-mini"
+            "anthropic/claude-haiku-5-5",
+            "openai/gpt-6-luna"
         ]
         BALANCED = [
-            "gemini/gemini-3.6-flash",
-            "anthropic/claude-sonnet-4-5-20250929",
-            "anthropic/claude-sonnet-4-6",
-            "deepseek/deepseek-reasoner"
+            "gemini/gemini-4-neon",
+            "anthropic/claude-sonnet-5-5",
+            "openai/gpt-6.2-sol",
+            "deepseek/deepseek-v4-pro"
         ]
         PREMIUM = [
-            "anthropic/claude-sonnet-5",
-            "anthropic/claude-sonnet-4-6",
-            "anthropic/claude-opus-5",
-            "gemini/gemini-3.6-flash",
-            "openai/gpt-4o"
+            "anthropic/claude-sonnet-5-5",
+            "anthropic/claude-opus-5-5",
+            "gemini/gemini-4-neon",
+            "openai/gpt-6.2-sol"
         ]
         
         # Default to BUDGET (safe middle ground)

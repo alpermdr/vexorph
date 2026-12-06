@@ -40,24 +40,22 @@ class TaskComplexity(Enum):
 
 TIER_1_MODELS = [
     "gemini/gemini-3.5-flash-lite",
-    "gemini/gemini-3.5-flash",
-    "anthropic/claude-haiku-4-5-20251001",
-    "groq/llama-3.3-70b-versatile",
+    "gemini/gemini-3.8-flash",
+    "anthropic/claude-haiku-5-5",
+    "groq/meta-models/muse-spark-open",
 ]
 
 TIER_2_MODELS = [
-    "anthropic/claude-sonnet-5",
-    "anthropic/claude-sonnet-4-6",
-    "gemini/gemini-3.6-flash",
-    "anthropic/claude-sonnet-4-5-20250929",
-    "openai/gpt-4o",
+    "anthropic/claude-sonnet-5-5",
+    "gemini/gemini-4-neon",
+    "openai/gpt-6.2-sol",
+    "gemini/gemini-3.8-flash",
 ]
 
 TIER_3_MODELS = [
-    "anthropic/claude-opus-5",
-    "anthropic/claude-opus-4-7",
-    "deepseek/deepseek-reasoner",
-    "deepseek/deepseek-chat",
+    "anthropic/claude-opus-5-5",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-flash",
 ]
 
 
@@ -166,7 +164,7 @@ class SmartOrchestrator:
 
     def get_primary_model(self, tier: ModelTier) -> str:
         models = self.get_tier_models(tier)
-        return models[0] if models else "gemini/gemini-2.5-flash-lite"
+        return models[0] if models else "gemini/gemini-3.5-flash-lite"
 
     def build_full_fallback_chain(self, primary_tier: ModelTier) -> List[str]:
         chain: List[str] = []

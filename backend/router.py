@@ -62,9 +62,9 @@ Response Format (MUST BE VALID JSON):
 # (Sadece Google AI Studio ve Anthropic tarafından 2025'te KALDIRILMAYAN modeller)
 ROUTER_FALLBACK_MODELS = [
     "gemini/gemini-3.5-flash-lite",
-    "gemini/gemini-3.5-flash",
-    "gemini/gemini-3.6-flash",
-    "anthropic/claude-haiku-4-5-20251001",
+    "gemini/gemini-3.8-flash",
+    "gemini/gemini-4-neon",
+    "anthropic/claude-haiku-5-5",
 ]
 
 

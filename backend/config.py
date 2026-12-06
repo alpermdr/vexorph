@@ -14,63 +14,51 @@ class ModelInfo(BaseModel):
     priority: int = 5  # 1-10, lower = higher priority for fallback
 
 DEFAULT_MODELS: List[ModelInfo] = [
-    # ── Google AI Studio (Direct) ── VERIFIED WORKING MODELS ──────────
+    # ── Google AI Studio (Direct) ── LATEST MODELS ────────────────────
     ModelInfo(id="gemini/gemini-3.5-flash-lite",   name="Gemini 3.5 Flash Lite", provider="Google",    category="fast",
               description="Aşırı hızlı ve düşük maliyetli, öncelikli fallback modeli.",
               cost_per_1m_input=0.03,  cost_per_1m_output=0.10,  priority=1),
-    ModelInfo(id="gemini/gemini-3.5-flash",        name="Gemini 3.5 Flash",     provider="Google",    category="fast",
+    ModelInfo(id="gemini/gemini-3.8-flash",        name="Gemini 3.8 Flash",     provider="Google",    category="fast",
               description="Hızlı, uygun maliyetli çok yönlü model. Günlük görevler için.",
-              cost_per_1m_input=0.075, cost_per_1m_output=0.30,  priority=1),
-    ModelInfo(id="gemini/gemini-3.6-flash",        name="Gemini 3.6 Flash",     provider="Google",    category="logic",
+              cost_per_1m_input=0.75,  cost_per_1m_output=3.75,  priority=1),
+    ModelInfo(id="gemini/gemini-4-neon",           name="Gemini 4 Neon",        provider="Google",    category="logic",
               description="En yeni, güçlü ve hızlı Gemini modeli. Mantık ve kodlama için ideal.",
-              cost_per_1m_input=0.15,  cost_per_1m_output=0.60,  priority=2),
+              cost_per_1m_input=3.0,   cost_per_1m_output=15.0,  priority=2),
 
-    # ── Anthropic (Direct) ── VERIFIED WORKING MODELS ────────────
-    ModelInfo(id="anthropic/claude-haiku-4-5-20251001", name="Claude Haiku 4.5", provider="Anthropic", category="fast",
+    # ── Anthropic (Direct) ── LATEST MODELS ──────────────────────────
+    ModelInfo(id="anthropic/claude-haiku-5-5",      name="Claude Haiku 5.5", provider="Anthropic", category="fast",
               description="Anthropic hızlı/eş zamanlı görevler için en uygun maliyetli.",
-              cost_per_1m_input=0.80,  cost_per_1m_output=4.00,  priority=1),
-    ModelInfo(id="anthropic/claude-sonnet-4-5-20250929", name="Claude Sonnet 4.5", provider="Anthropic", category="logic",
-              description="4.5 Sonnet — kararlı üretim modeli.",
-              cost_per_1m_input=3.0,   cost_per_1m_output=15.0,  priority=3),
-    ModelInfo(id="anthropic/claude-sonnet-4-6",     name="Claude Sonnet 4.6",     provider="Anthropic", category="logic",
-              description="4.x serisi en iyi fiyat/performans modeli.",
-              cost_per_1m_input=3.0,   cost_per_1m_output=15.0,  priority=3),
-    ModelInfo(id="anthropic/claude-sonnet-5",       name="Claude Sonnet 5",       provider="Anthropic", category="logic",
+              cost_per_1m_input=0.10,  cost_per_1m_output=0.50,  priority=1),
+    ModelInfo(id="anthropic/claude-sonnet-5-5",     name="Claude Sonnet 5.5", provider="Anthropic", category="logic",
               description="Anthropic'in en yeni güçlü modeli. Karmaşık mantık ve kod.",
-              cost_per_1m_input=3.0,   cost_per_1m_output=15.0,  priority=4),
-    ModelInfo(id="anthropic/claude-opus-4-7",       name="Claude Opus 4.7",       provider="Anthropic", category="logic",
-              description="4.x serisi güçlü model.",
-              cost_per_1m_input=15.0,  cost_per_1m_output=75.0,  priority=5),
-    ModelInfo(id="anthropic/claude-opus-4-8",       name="Claude Opus 4.8",       provider="Anthropic", category="logic",
-              description="4.x Opus ailesinin en güçlüsü.",
-              cost_per_1m_input=15.0,  cost_per_1m_output=75.0,  priority=5),
-    ModelInfo(id="anthropic/claude-opus-5",         name="Claude Opus 5",         provider="Anthropic", category="logic",
+              cost_per_1m_input=2.0,   cost_per_1m_output=10.0,  priority=3),
+    ModelInfo(id="anthropic/claude-opus-5-5",       name="Claude Opus 5.5",   provider="Anthropic", category="logic",
               description="Anthropic'in zirve modeli. En zorlu görevler.",
-              cost_per_1m_input=15.0,  cost_per_1m_output=75.0,  priority=5),
+              cost_per_1m_input=4.0,   cost_per_1m_output=20.0,  priority=5),
 
     # ── OpenAI (Direct) ───────────────────────────────────────────────────
-    ModelInfo(id="openai/gpt-4o-mini",  name="GPT-4o Mini", provider="OpenAI",   category="fast",
+    ModelInfo(id="openai/gpt-6-luna",   name="GPT-6 Luna", provider="OpenAI",   category="fast",
               description="Small, fast, and affordable model for lightweight tasks.",
-              cost_per_1m_input=0.15,  cost_per_1m_output=0.60,  priority=1),
-    ModelInfo(id="openai/gpt-4o",       name="GPT-4o",      provider="OpenAI",   category="logic",
+              cost_per_1m_input=0.10,  cost_per_1m_output=0.50,  priority=1),
+    ModelInfo(id="openai/gpt-6.2-sol",  name="GPT-6.2 Sol", provider="OpenAI",  category="logic",
               description="OpenAI's flagship multimodal model for complex reasoning.",
-              cost_per_1m_input=2.50,  cost_per_1m_output=10.0,  priority=4),
+              cost_per_1m_input=2.0,   cost_per_1m_output=10.0,  priority=4),
 
     # ── DeepSeek (Tier 3 Fallback) ────────────────────────────────────────
-    ModelInfo(id="deepseek/deepseek-chat",     name="DeepSeek-V3",   provider="DeepSeek", category="fast",
+    ModelInfo(id="deepseek/deepseek-flash",   name="DeepSeek V4.1 Flash", provider="DeepSeek", category="fast",
               description="Fast and cost-effective chat model — emergency fallback.",
               cost_per_1m_input=0.27,  cost_per_1m_output=1.10,  priority=7),
-    ModelInfo(id="deepseek/deepseek-reasoner", name="DeepSeek-R1",   provider="DeepSeek", category="logic",
+    ModelInfo(id="deepseek/deepseek-v4-pro",  name="DeepSeek V4 Pro",     provider="DeepSeek", category="logic",
               description="Deep reasoning model — Tier 3 fallback for outages.",
               cost_per_1m_input=0.55,  cost_per_1m_output=2.19,  priority=7),
 
-    # ── Meta Llama (via Groq) ───────────────────────────────────────────
-    ModelInfo(id="groq/llama-3.3-70b-versatile", name="Llama 3.3 70B", provider="Meta (Groq)", category="fast",
+    # ── Open-weight models (via Groq) ───────────────────────────────────
+    ModelInfo(id="groq/meta-models/muse-spark-open", name="Muse Spark Open", provider="Meta (Groq)", category="fast",
               description="Extremely fast open-weights model, excellent for parsing and routing.",
               cost_per_1m_input=0.59,  cost_per_1m_output=0.79,  priority=2),
-    ModelInfo(id="groq/llama-3.1-405b-reasoning", name="Llama 3.1 405B", provider="Meta (Groq)", category="logic",
+    ModelInfo(id="groq/qwen3.8-27b", name="Qwen 3.8 27B", provider="Alibaba (Groq)", category="logic",
               description="Flagship open-weights model for complex reasoning and large context.",
-              cost_per_1m_input=0.79,  cost_per_1m_output=2.99,  priority=4),
+              cost_per_1m_input=0.80,  cost_per_1m_output=4.00,  priority=4),
 ]
 
 def _merge_models(defaults: List[ModelInfo], overrides: List[ModelInfo]) -> List[ModelInfo]:
@@ -202,9 +190,9 @@ def map_to_allowed_model(model_id: str) -> str:
     if model_id.startswith(("gemini/", "anthropic/")):
         return model_id
         
-    # Logic/Reasoning models -> Gemini 3.6 Flash (yüksek kalite)
-    if any(x in model_id.lower() for x in ["gpt-4", "405b", "reasoner", "opus", "pro"]):
-        return "gemini/gemini-3.6-flash"
+    # Logic/Reasoning models -> Gemini 4 Neon (yüksek kalite)
+    if any(x in model_id.lower() for x in ["gpt-", "qwen", "reasoner", "opus", "pro", "sol"]):
+        return "gemini/gemini-4-neon"
         
     # Standard/Fast models -> Gemini 3.5 Flash Lite
     return "gemini/gemini-3.5-flash-lite"
@@ -250,37 +238,35 @@ _MODEL_PREFERENCES: Dict[str, List[tuple]] = {
     # Parsing: needs speed + structured JSON output
     "parsing": [
         ("gemini/gemini-3.5-flash-lite",      "gemini"),
-        ("gemini/gemini-3.5-flash",           "gemini"),
-        ("anthropic/claude-haiku-4-5-20251001", "anthropic"),
-        ("groq/llama-3.3-70b-versatile",      "groq"),
-        ("gemini/gemini-3.6-flash",           "gemini"),
+        ("gemini/gemini-3.8-flash",           "gemini"),
+        ("anthropic/claude-haiku-5-5",        "anthropic"),
+        ("groq/meta-models/muse-spark-open",  "groq"),
+        ("gemini/gemini-4-neon",              "gemini"),
         ("gemini/gemini-3.5-flash-lite",      "none"),
     ],
     # Articulator: needs quality output
     "presentation": [
-        ("anthropic/claude-sonnet-5",         "anthropic"),
-        ("anthropic/claude-sonnet-4-6",       "anthropic"),
-        ("gemini/gemini-3.6-flash",           "gemini"),
-        ("anthropic/claude-sonnet-4-5-20250929", "anthropic"),
-        ("gemini/gemini-3.5-flash",           "gemini"),
+        ("anthropic/claude-sonnet-5-5",       "anthropic"),
+        ("anthropic/claude-opus-5-5",         "anthropic"),
+        ("gemini/gemini-4-neon",              "gemini"),
+        ("gemini/gemini-3.8-flash",           "gemini"),
         ("gemini/gemini-3.5-flash-lite",      "none"),
     ],
     # Vexorph Pilot: must be cheap and fast
     "routing": [
         ("gemini/gemini-3.5-flash-lite",      "gemini"),
-        ("gemini/gemini-3.5-flash",           "gemini"),
-        ("anthropic/claude-haiku-4-5-20251001", "anthropic"),
-        ("gemini/gemini-3.6-flash",           "gemini"),
+        ("gemini/gemini-3.8-flash",           "gemini"),
+        ("anthropic/claude-haiku-5-5",        "anthropic"),
+        ("gemini/gemini-4-neon",              "gemini"),
         ("gemini/gemini-3.5-flash-lite",      "none"),
     ],
     # General agent steps
     "agent": [
-        ("anthropic/claude-sonnet-5",         "anthropic"),
-        ("anthropic/claude-sonnet-4-6",       "anthropic"),
-        ("gemini/gemini-3.6-flash",           "gemini"),
-        ("anthropic/claude-sonnet-4-5-20250929", "anthropic"),
-        ("gemini/gemini-3.5-flash",           "gemini"),
-        ("anthropic/claude-haiku-4-5-20251001", "anthropic"),
+        ("anthropic/claude-sonnet-5-5",       "anthropic"),
+        ("gemini/gemini-4-neon",              "gemini"),
+        ("anthropic/claude-opus-5-5",         "anthropic"),
+        ("gemini/gemini-3.8-flash",           "gemini"),
+        ("anthropic/claude-haiku-5-5",        "anthropic"),
         ("gemini/gemini-3.5-flash-lite",      "none"),
     ],
 }
